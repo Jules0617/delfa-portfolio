@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delfa Frost — Développeur API & IA</title>
+<meta name="description" content="Portfolio de Delfa Frost, développeur de plateformes API REST et d'outils IA : Delfa API Studio, Delfa API et PixelForge.">
+<meta property="og:title" content="Delfa Frost — Développeur API & IA">
+<meta property="og:description" content="Je construis des plateformes API et des outils IA utilisés par des développeurs : 302 API vérifiées, génération d'images 4K, portails développeur.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5cff'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070812; --bg2:#0d0e22; --card:rgba(255,255,255,.045);
+  --border:rgba(255,255,255,.1); --text:#f2f3ff; --muted:#a6a9c9;
+  --violet:#6d5cff; --cyan:#00d4ff; --pink:#ff4ecd;
+  --grad:linear-gradient(120deg,var(--violet),var(--cyan));
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--violet);color:#fff}
+
+/* fond animé */
+.glow{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,rgba(109,92,255,.35),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(0,212,255,.22),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(255,78,205,.16),transparent 60%),var(--bg)}
+.grid-bg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,8,18,.72);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:.2px}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-size:1.15rem;color:#fff;box-shadow:0 6px 22px rgba(109,92,255,.5)}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:28px;font-size:.95rem;color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .2s,box-shadow .2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 28px rgba(109,92,255,.45)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,212,255,.4)}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--card)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+.btn-sm{padding:9px 18px;font-size:.88rem}
+
+/* hero */
+.hero{padding:96px 0 70px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:.85rem;color:var(--muted)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.08;font-weight:900;letter-spacing:-1.5px;margin:26px 0 8px}
+.hero h1 .grad{background:linear-gradient(120deg,var(--violet),var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:clamp(1.15rem,3vw,1.5rem);font-weight:700;color:#fff}
+.hero p{max-width:680px;margin:20px auto 0;color:var(--muted);font-size:1.08rem}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:860px;margin:58px auto 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 10px}
+.stat b{display:block;font-size:1.9rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* sections */
+section{padding:76px 0 10px}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-tag{font-size:.8rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--cyan)}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:900;letter-spacing:-.8px;margin-top:8px}
+.sec-head p{color:var(--muted);max-width:620px;margin:12px auto 0}
+
+/* projets */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,.45);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--border)}
+.browser-bar i{width:11px;height:11px;border-radius:50%}
+.browser-bar i:nth-child(1){background:#ff5f57}.browser-bar i:nth-child(2){background:#febc2e}.browser-bar i:nth-child(3){background:#28c840}
+.browser-bar .url{margin-left:10px;font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.06);padding:4px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview{height:190px;display:grid;place-items:center;text-align:center;padding:24px;position:relative;overflow:hidden}
+.preview::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 50% 120%,rgba(255,255,255,.22),transparent 65%)}
+.p1{background:linear-gradient(135deg,#2a1e8f,#6d5cff 55%,#00d4ff)}
+.p2{background:linear-gradient(135deg,#0b3b5e,#0077ff 55%,#00e0b8)}
+.p3{background:linear-gradient(135deg,#5e1049,#ff4ecd 55%,#ffb84d)}
+.preview .big{font-size:2.6rem;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.preview h3{font-size:1.45rem;font-weight:900;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.45);position:relative;z-index:1}
+.preview small{color:rgba(255,255,255,.88);font-weight:600;position:relative;z-index:1}
+.card-body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card-body p{color:var(--muted);font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(109,92,255,.16);color:#bdb4ff;border:1px solid rgba(109,92,255,.35)}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-foot .metric{font-size:.85rem;color:var(--muted)}
+.card-foot .metric b{color:#fff;font-size:1rem}
+.visit{font-weight:800;font-size:.92rem;color:var(--cyan);white-space:nowrap}
+.visit:hover{text-decoration:underline}
+
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skill{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+.skill .ico{font-size:1.8rem}
+.skill h3{margin:12px 0 8px;font-size:1.08rem}
+.skill p{color:var(--muted);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-weight:700;font-size:.9rem}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* à propos / contact */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:34px}
+.panel h3{font-size:1.35rem;font-weight:900;margin-bottom:14px}
+.panel p{color:var(--muted);margin-bottom:14px}
+.panel p b{color:#fff}
+.contact-list{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.contact-item{display:flex;align-items:center;gap:14px;padding:15px 18px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s}
+.contact-item:hover{border-color:rgba(0,212,255,.5);transform:translateX(4px)}
+.contact-item .ico{width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}
+.contact-item b{display:block;font-size:.98rem}
+.contact-item span{font-size:.85rem;color:var(--muted)}
+
+footer{margin-top:90px;border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:.9rem}
+footer .logo{justify-content:center;margin-bottom:10px}
+
+/* apparition au scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .nav-links{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr}
+  .hero{padding:64px 0 50px}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="logo-mark">D</span>Delfa<span>&nbsp;Frost</span></a>
+    <div class="nav-links">
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://github.com/Jules0617" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <span class="badge"><span class="dot"></span> Disponible pour de nouveaux projets</span>
+  <h1>Salut, je suis <span class="grad">Delfa Frost</span></h1>
+  <div class="role">Développeur API &amp; Intelligence Artificielle</div>
+  <p>Je construis des plateformes API REST et des outils IA prêts à l'emploi pour les développeurs : des centaines d'endpoints vérifiés, des portails de test en direct et de la génération d'images 4K.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+    <a class="btn btn-ghost" href="https://github.com/Jules0617" target="_blank" rel="noopener">Mon GitHub</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>302</b><span>API vérifiées</span></div>
+    <div class="stat"><b>98+</b><span>Endpoints publiés</span></div>
+    <div class="stat"><b>4K</b><span>Images générées par IA</span></div>
+    <div class="stat"><b>24/7</b><span>Passerelle en ligne</span></div>
+  </div>
+</header>
+
+<section id="projets" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-tag">Portfolio</div>
+    <h2>Mes projets en ligne</h2>
+    <p>Trois produits déployés sur Vercel, utilisés par des développeurs et des créateurs. Clique pour les essayer en direct.</p>
+  </div>
+  <div class="projects">
+
+    <article class="card reveal">
+      <div class="browser-bar"><i></i><i></i><i></i><span class="url">delfa-api-studio.vercel.app</span></div>
+      <div class="preview p1"><div><div class="big">🧪</div><h3>Delfa API Studio</h3><small>Portail développeur REST API</small></div></div>
+      <div class="card-body">
+        <p>Explore, teste et intègre des centaines de services depuis un portail moderne : IA générative (Gemini, Mistral, Groq, Kimi…), création d'images, recherche, musique et utilitaires développeur. Chaque endpoint affiché a passé une validation automatique en direct, avec exemples JavaScript, Python et cURL prêts à copier.</p>
+        <div class="tags"><span class="tag">REST API</span><span class="tag">IA</span><span class="tag">Live Testing</span><span class="tag">JavaScript</span><span class="tag">Python</span></div>
+        <div class="card-foot">
+          <span class="metric"><b>302</b> API vérifiées · <b>10</b> catégories</span>
+          <a class="visit" href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener">Visiter ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="browser-bar"><i></i><i></i><i></i><span class="url">delfaapi.vercel.app</span></div>
+      <div class="preview p2"><div><div class="big">🚀</div><h3>Delfa API</h3><small>Plateforme REST API gratuite</small></div></div>
+      <div class="card-body">
+        <p>Une plateforme API élégante, rapide et ouverte pour l'IA, les médias, l'anime et les outils développeur. Testeur d'endpoints intégré avec résultats en temps réel, interface pensée pour le mobile et infrastructure optimisée pour des réponses rapides.</p>
+        <div class="tags"><span class="tag">API gratuite</span><span class="tag">IA</span><span class="tag">Médias</span><span class="tag">Anime</span><span class="tag">Mobile-first</span></div>
+        <div class="card-foot">
+          <span class="metric"><b>98+</b> endpoints · <b>9</b> catégories</span>
+          <a class="visit" href="https://delfaapi.vercel.app/" target="_blank" rel="noopener">Visiter ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="browser-bar"><i></i><i></i><i></i><span class="url">delfa-web.vercel.app</span></div>
+      <div class="preview p3"><div><div class="big">🎨</div><h3>PixelForge</h3><small>Génération d'images par IA</small></div></div>
+      <div class="card-body">
+        <p>Crée des images extraordinaires en quelques secondes, en résolution 4K, à partir d'une simple description. PixelForge génère, modifie et améliore tes visuels : upscale 4K, recoloration, suppression d'éléments, galerie d'inspirations de la communauté.</p>
+        <div class="tags"><span class="tag">Image IA</span><span class="tag">4K</span><span class="tag">Édition</span><span class="tag">Galerie</span></div>
+        <div class="card-foot">
+          <span class="metric"><b>3840×2160</b> · 6 outils d'édition</span>
+          <a class="visit" href="https://delfa-web.vercel.app/" target="_blank" rel="noopener">Visiter ↗</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="competences" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-tag">Expertise</div>
+    <h2>Ce que je sais construire</h2>
+    <p>Des produits complets, de l'API au déploiement, pensés pour être rapides, fiables et agréables à utiliser.</p>
+  </div>
+  <div class="skills">
+    <div class="skill reveal"><div class="ico">🔌</div><h3>Plateformes API REST</h3><p>Conception de passerelles API, validation automatique des endpoints, documentation interactive et exemples de code multi-langages.</p></div>
+    <div class="skill reveal"><div class="ico">🤖</div><h3>Intégration IA</h3><p>Connexion de modèles IA modernes (texte, image, vidéo) dans des produits web simples à utiliser, sans exposer de clé côté navigateur.</p></div>
+    <div class="skill reveal"><div class="ico">⚡</div><h3>Web rapide &amp; mobile</h3><p>Interfaces fluides et tactiles, optimisées pour tous les écrans, avec des temps de réponse courts.</p></div>
+    <div class="skill reveal"><div class="ico">☁️</div><h3>Déploiement cloud</h3><p>Mise en production sur Vercel avec fonctions serverless, déploiement continu depuis GitHub et disponibilité 24/7.</p></div>
+  </div>
+  <div class="chips reveal">
+    <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span>
+    <span class="chip">Node.js</span><span class="chip">REST API</span><span class="chip">Serverless</span>
+    <span class="chip">Vercel</span><span class="chip">GitHub</span><span class="chip">IA générative</span>
+  </div>
+</section>
+
+<section id="apropos" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-tag">À propos</div>
+    <h2>Derrière les API</h2>
+  </div>
+  <div class="about">
+    <div class="panel reveal">
+      <h3>Bonjour, moi c'est Delfa 👋</h3>
+      <p>Développeur passionné par les <b>API</b> et l'<b>intelligence artificielle</b>, je crée des outils qui permettent à d'autres développeurs de construire plus vite : une seule passerelle, des centaines de services prêts à intégrer.</p>
+      <p>Mes plateformes <b>Delfa API Studio</b> et <b>Delfa API</b> rassemblent des endpoints vérifiés en continu, tandis que <b>PixelForge</b> met la génération d'images IA 4K à portée de tous.</p>
+      <p>Mon objectif : des produits <b>gratuits, rapides et fiables</b>, déployés en production et améliorés en permanence.</p>
+    </div>
+    <div class="panel reveal" id="contact">
+      <h3>Travaillons ensemble</h3>
+      <p>Un projet d'API, un outil IA ou une idée à déployer ? Retrouve-moi ici :</p>
+      <div class="contact-list">
+        <a class="contact-item" href="https://github.com/Jules0617" target="_blank" rel="noopener">
+          <span class="ico">🐙</span><span><b>GitHub</b><span>github.com/Jules0617</span></span>
+        </a>
+        <a class="contact-item" href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener">
+          <span class="ico">🧪</span><span><b>Delfa API Studio</b><span>Tester les API en direct</span></span>
+        </a>
+        <a class="contact-item" href="https://delfa-web.vercel.app/" target="_blank" rel="noopener">
+          <span class="ico">🎨</span><span><b>PixelForge</b><span>Créer une image IA 4K</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark">D</span>Delfa<span>&nbsp;Frost</span></a>
+    <p>© <span id="year"></span> Delfa Frost — Développeur API &amp; IA. Conçu et déployé avec ❤️ sur Vercel.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
