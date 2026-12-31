@@ -429,10 +429,16 @@ body.menu-open .mobile-menu nav a:nth-child(5){transition-delay:.4s}
 .project-badge[data-status="online"]{color:var(--green)}
 .project-badge[data-status="unknown"]{color:var(--muted)}
 
-/* ---------- sélecteur de langue FR | EN ---------- */
-.lang-switch{display:inline-flex;align-items:center;gap:2px;font:600 .82rem var(--font-mono);color:var(--muted)}
-.lang-switch a{padding:12px 7px;min-height:44px;display:inline-flex;align-items:center;color:var(--muted);transition:color .3s}
-.lang-switch a:hover{color:#fff}
-.lang-switch a.is-active{color:var(--frost);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.lang-switch-mobile{font-size:1rem;margin-top:10px}
-.lang-switch-mobile a{padding:12px 10px}
+/* ---------- sélecteur de langue FR | EN : pastille segmentée ---------- */
+.lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(10,16,32,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 20px rgba(0,0,0,.28);font:600 .8rem var(--font-mono);letter-spacing:.06em}
+.lang-globe{display:inline-flex;align-items:center;padding:0 3px 0 8px;color:var(--frost)}
+.lang-switch a{min-width:44px;min-height:38px;padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:color .25s,background .25s,transform .25s}
+.lang-switch a:hover{color:#fff;background:rgba(94,231,255,.12)}
+.lang-switch a:active{transform:scale(.96)}
+.lang-switch a.is-active{color:#04121f;background:var(--grad);box-shadow:0 2px 12px rgba(94,231,255,.35)}
+.lang-switch a.is-active:hover{color:#04121f;background:var(--grad)}
+.lang-switch a:focus-visible{outline:2px solid var(--frost);outline-offset:2px}
+.lang-switch-mobile{font-size:1rem;margin-top:18px;padding:4px}
+.lang-switch-mobile a{min-width:64px;min-height:48px;padding:12px 18px}
+.lang-switch-mobile .lang-globe{padding-left:12px}
+@media (prefers-reduced-motion:reduce){.lang-switch a{transition:none}.lang-switch a:active{transform:none}}
