@@ -3,9 +3,7 @@
 Portfolio premium de **Delfa Frost**, développeur API & intelligence artificielle.
 Refonte intégrale : identité « Frost Signal », motion design avancé, fond WebGL interactif.
 
-**En ligne : https://delfa-portfolio.vercel.app** (français) · **English: https://delfa-portfolio.vercel.app/en/**
-
-Site bilingue FR/EN : sélecteur de langue dans la navigation, `hreflang` réciproques, sitemap avec alternates.
+**En ligne : https://delfa-portfolio.vercel.app**
 
 ## Projets présentés
 
@@ -33,8 +31,7 @@ continu depuis GitHub (`main`). Pas de framework : GSAP, ScrollTrigger et Lenis
 sont chargés via CDN, le reste est du code maison léger et maintenable.
 
 ```
-index.html            Version française (SEO, Open Graph, JSON-LD)
-en/index.html         English version (same design and shared assets)
+index.html            Page principale (SEO, Open Graph, JSON-LD)
 assets/styles.css     Identité visuelle, responsive, accessibilité
 assets/app.js         Motion design, WebGL, interactions
 assets/logo.svg       Logo original Delfa Frost (nav, footer, favicon)

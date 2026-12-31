@@ -11,7 +11,6 @@
   }
   var hasST = hasGsap && typeof window.ScrollTrigger !== 'undefined';
 
-  var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
   document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ---------- découpage typographique du hero ---------- */
@@ -59,7 +58,7 @@
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? (isEn ? 'Close menu' : 'Fermer le menu') : (isEn ? 'Open menu' : 'Ouvrir le menu'));
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     mobileMenu.setAttribute('aria-hidden', String(!open));
     if (lenis) { if (open) lenis.stop(); else lenis.start(); }
   }
@@ -443,7 +442,7 @@
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : null;
     fetch(url, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-      .then(function () { badge.dataset.status = 'online'; badge.textContent = isEn ? '● Online' : '● En ligne'; })
+      .then(function () { badge.dataset.status = 'online'; badge.textContent = '● En ligne'; })
       .catch(function () { badge.dataset.status = 'unknown'; badge.textContent = '● Live'; })
       .then(function () { if (timer) clearTimeout(timer); });
   });
