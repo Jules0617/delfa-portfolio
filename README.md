@@ -12,6 +12,10 @@ Refonte intégrale : identité « Frost Signal », motion design avancé, fond W
 | **Delfa API Studio** | Portail développeur REST API — 302 API vérifiées, test en direct, exemples JS/Python/cURL | https://delfa-api-studio.vercel.app/ |
 | **Delfa API** | Plateforme REST API gratuite — 98+ endpoints, IA, médias, anime, outils développeur | https://delfaapi.vercel.app/ |
 | **PixelForge** | Génération et édition d'images par IA en 4K | https://delfa-web.vercel.app/ |
+| **Delfa API Tester** | Testeur HTTP complet dans le navigateur (méthodes, en-têtes, JSON, historique) | https://delfa-portfolio.vercel.app/projets/api-tester/ |
+| **Delfa DevTools** | 7 outils développeur 100 % locaux (JSON, Base64, URL, UUID, mot de passe, timestamp, compteur) | https://delfa-portfolio.vercel.app/projets/devtools/ |
+| **Delfa QR Studio** | Générateur de QR codes personnalisables, export PNG jusqu'à 2048 px | https://delfa-portfolio.vercel.app/projets/qr-studio/ |
+| **Delfa Image Studio** | Compresseur et redimensionneur d'images 100 % local (JPEG/PNG/WebP) | https://delfa-portfolio.vercel.app/projets/image-studio/ |
 
 ## Expérience & motion design
 
@@ -34,7 +38,12 @@ index.html            Structure et contenu (SEO, Open Graph, JSON-LD)
 assets/styles.css     Identité visuelle, responsive, accessibilité
 assets/app.js         Motion design, WebGL, interactions
 assets/logo.svg       Logo original Delfa Frost (nav, footer, favicon)
-assets/project-*.svg  Visuels originaux des 3 projets
+assets/project-*.svg  Visuels originaux des 7 projets
+assets/tools.css      Style partagé des 4 outils (identité Frost Signal)
+projets/api-tester/   Testeur HTTP (fetch, historique localStorage)
+projets/devtools/     Boîte à outils développeur locale
+projets/qr-studio/    Générateur QR (canvas, export PNG)
+projets/image-studio/ Compression/redimensionnement d'images local
 vercel.json           Headers de sécurité, clean URLs
 ```
 

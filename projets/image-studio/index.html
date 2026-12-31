@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delfa Image Studio — Compresseur et redimensionneur d'images 100% local | Delfa Frost</title>
+<meta name="description" content="Compresse et redimensionne tes images en JPEG, PNG ou WebP, directement dans ton navigateur. 100% local : tes images ne quittent jamais ton appareil, aucun envoi serveur.">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tools.css">
+<style>
+  .hidden{display:none!important}
+  .file-name{word-break:break-all;font-weight:700}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+  .presets{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+  .quality-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .quality-value{font:700 1rem var(--font-mono);color:var(--frost-soft)}
+  .is-disabled{opacity:.45}
+  input[type=range]:disabled{cursor:not-allowed}
+  .preview-wrap{margin-top:18px}
+  .preview-wrap h3{font:800 1rem var(--font-display);margin-bottom:10px}
+  .preview-img{display:block;max-height:420px;object-fit:contain}
+  .actions{margin-top:22px}
+  .dropzone:focus-visible{outline:2px solid var(--frost);outline-offset:3px}
+  .warn-box{display:none;border:1px solid rgba(255,200,87,.55);background:rgba(255,200,87,.09);color:#ffe9bd;border-radius:14px;padding:14px 18px;margin-top:16px}
+  .warn-box.show{display:block}
+  .kv{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="tool-nav" aria-label="Navigation principale">
+    <a class="brand" href="/">
+      <img src="/assets/logo.svg" alt="Logo Delfa Frost" width="42" height="42">
+      <span>DELFA <em>FROST</em></span>
+    </a>
+    <a class="back-link" href="/">← Retour au portfolio</a>
+  </nav>
+
+  <header class="tool-hero">
+    <p class="tool-kicker">Outil local · Image</p>
+    <h1>Delfa <em>Image</em> Studio</h1>
+    <p>Compresse et redimensionne tes images en JPEG, PNG ou WebP, avec aperçu avant / après et estimation immédiate de l'économie réalisée.</p>
+    <p class="privacy-note">🔒 100&nbsp;% local — tes images ne quittent jamais ton appareil : aucun envoi serveur, aucun téléversement, tout se passe dans ton navigateur.</p>
+  </header>
+
+  <main class="grid-main">
+
+    <!-- Colonne gauche : dépôt + original -->
+    <section class="panel" aria-labelledby="titre-source">
+      <h2 id="titre-source">1. Ton image</h2>
+
+      <div class="dropzone" id="dropzone" role="button" tabindex="0"
+           aria-label="Zone de dépôt : glisse-dépose une image ici, ou appuie sur Entrée pour choisir un fichier">
+        <div class="big" aria-hidden="true">🖼️</div>
+        <strong>Glisse-dépose ton image ici</strong>
+        <p>ou clique pour la sélectionner — JPEG, PNG, WebP, GIF, AVIF… (30&nbsp;Mo max)</p>
+        <p class="small">Traitement 100&nbsp;% local, dans ton navigateur.</p>
+      </div>
+
+      <label class="sr-only" for="file-input">Choisir une image sur ton appareil</label>
+      <input class="sr-only" type="file" id="file-input" accept="image/*">
+
+      <div class="error-box" id="error-box" role="alert"></div>
+
+      <div class="preview-wrap hidden" id="before-wrap">
+        <h3>Avant</h3>
+        <img class="preview-img" id="before-img" alt="Aperçu de l'image originale">
+        <dl class="kv">
+          <dt>Nom du fichier</dt><dd class="file-name" id="orig-name">—</dd>
+          <dt>Dimensions originales</dt><dd id="orig-dims">—</dd>
+          <dt>Taille originale</dt><dd id="orig-size">—</dd>
+          <dt>Type</dt><dd id="orig-type">—</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Colonne droite : réglages + résultat -->
+    <section class="panel" aria-labelledby="titre-reglages">
+      <h2 id="titre-reglages">2. Réglages &amp; résultat</h2>
+
+      <fieldset id="settings" disabled style="border:0;padding:0;margin:0;min-width:0">
+        <legend class="sr-only">Réglages de redimensionnement et de compression</legend>
+
+        <div class="row">
+          <div>
+            <label for="width-input">Largeur (px)</label>
+            <input type="number" id="width-input" min="1" max="12000" step="1" inputmode="numeric">
+          </div>
+          <div>
+            <label for="height-input">Hauteur (px)</label>
+            <input type="number" id="height-input" min="1" max="12000" step="1" inputmode="numeric">
+          </div>
+        </div>
+
+        <p style="margin-top:14px">
+          <label class="check" for="lock-ratio" style="margin:0;text-transform:none;letter-spacing:0;font:inherit;color:var(--text)">
+            <input type="checkbox" id="lock-ratio" checked>
+            Verrouiller le ratio (proportions)
+          </label>
+        </p>
+
+        <label id="presets-label">Redimensionnement rapide</label>
+        <div class="presets" role="group" aria-labelledby="presets-label">
+          <button type="button" class="chip" data-preset="pct" data-value="100">100&nbsp;%</button>
+          <button type="button" class="chip" data-preset="pct" data-value="75">75&nbsp;%</button>
+          <button type="button" class="chip" data-preset="pct" data-value="50">50&nbsp;%</button>
+          <button type="button" class="chip" data-preset="pct" data-value="25">25&nbsp;%</button>
+          <button type="button" class="chip" data-preset="width" data-value="1920">1920&nbsp;px de large</button>
+          <button type="button" class="chip" data-preset="width" data-value="1080">1080&nbsp;px de large</button>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="format-select">Format de sortie</label>
+            <select id="format-select">
+              <option value="image/jpeg" selected>JPEG — photos, le plus léger</option>
+              <option value="image/png">PNG — sans perte, transparence</option>
+              <option value="image/webp">WebP — moderne et léger</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quality-block">
+          <div class="quality-head">
+            <label for="quality-range">Qualité</label>
+            <output class="quality-value" id="quality-value" for="quality-range">82&nbsp;%</output>
+          </div>
+          <input type="range" id="quality-range" min="10" max="100" step="1" value="82"
+                 aria-describedby="quality-help">
+          <p class="muted small" id="quality-help">Plus la qualité est basse, plus le fichier est léger. Sans effet en PNG (sans perte).</p>
+        </div>
+      </fieldset>
+
+      <div class="preview-wrap hidden" id="after-wrap">
+        <h3>Après</h3>
+        <div class="status-line" aria-live="polite">
+          <span class="pill" id="pill-dims">—</span>
+          <span class="pill" id="pill-size">—</span>
+          <span class="pill" id="pill-saving">—</span>
+        </div>
+        <img class="preview-img" id="after-img" alt="Aperçu de l'image compressée et redimensionnée">
+        <dl class="kv">
+          <dt>Dimensions de sortie</dt><dd id="out-dims">—</dd>
+          <dt>Taille de sortie</dt><dd id="out-size">—</dd>
+          <dt>Économie</dt><dd id="out-saving">—</dd>
+        </dl>
+      </div>
+
+      <div class="warn-box" id="warn-box" role="status"></div>
+      <p class="muted small" id="status-line" aria-live="polite" style="margin-top:14px">Dépose une image pour commencer — elle restera sur ton appareil.</p>
+
+      <div class="row actions">
+        <button type="button" class="btn btn-primary" id="download-btn" disabled>Télécharger le résultat</button>
+        <button type="button" class="btn btn-ghost shrink" id="reset-btn" disabled>Nouvelle image</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tool-footer">
+    <span>Delfa Image Studio — un outil Delfa Frost, 100&nbsp;% local.</span>
+    <a href="/">Retour au portfolio</a>
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Fonctions pures (testables) ---------- */
+var MAX_FILE_BYTES = 30 * 1024 * 1024; // 30 Mo
+var MAX_DIM = 12000;
+var MAX_PIXELS = 64 * 1000 * 1000; // garde-fou canvas (mémoire / limites navigateur)
+
+function formatBytes(bytes) {
+  if (!isFinite(bytes) || bytes < 0) return "—";
+  if (bytes < 1024) return Math.round(bytes) + " o";
+  var units = ["Ko", "Mo", "Go"];
+  var value = bytes / 1024;
+  var i = 0;
+  while (value >= 1024 && i < units.length - 1) { value /= 1024; i++; }
+  var text = value >= 100 ? value.toFixed(0) : value.toFixed(1).replace(".", ",");
+  return text + " " + units[i];
+}
+
+function clampDim(value) {
+  var n = Math.round(Number(value));
+  if (!isFinite(n)) return null;
+  if (n < 1) return 1;
+  if (n > MAX_DIM) return MAX_DIM;
+  return n;
+}
+
+// Hauteur proportionnelle pour une largeur donnée, ratio = largeur / hauteur d'origine.
+function heightForWidth(width, origW, origH) {
+  if (!(origW > 0) || !(origH > 0)) return null;
+  return Math.max(1, Math.round(width * origH / origW));
+}
+function widthForHeight(height, origW, origH) {
+  if (!(origW > 0) || !(origH > 0)) return null;
+  return Math.max(1, Math.round(height * origW / origH));
+}
+
+// Dimensions obtenues en appliquant un pourcentage aux dimensions d'origine.
+function dimsForPercent(pct, origW, origH) {
+  return {
+    width: Math.max(1, Math.round(origW * pct / 100)),
+    height: Math.max(1, Math.round(origH * pct / 100))
+  };
+}
+
+// Économie : positif = fichier plus léger.
+function computeSaving(origBytes, outBytes) {
+  var diff = origBytes - outBytes;
+  var pct = origBytes > 0 ? (diff / origBytes) * 100 : 0;
+  return { diffBytes: diff, pct: pct };
+}
+
+function extensionForType(mime) {
+  if (mime === "image/jpeg") return "jpg";
+  if (mime === "image/png") return "png";
+  if (mime === "image/webp") return "webp";
+  return "img";
+}
+
+function outputFileName(originalName, mime) {
+  var base = String(originalName || "image").replace(/\.[^.]+$/, "").trim();
+  if (!base) base = "image";
+  return base + "-delfa." + extensionForType(mime);
+}
+
+/* ---------- État ---------- */
+var state = {
+  file: null,          // File d'origine
+  img: null,           // HTMLImageElement décodée
+  origUrl: null,       // object URL de l'original
+  outUrl: null,        // object URL du résultat
+  outBlob: null,       // Blob du résultat
+  outType: null,       // type réel du blob produit
+  generation: 0        // invalide les générations dépassées
+};
+
+/* ---------- Éléments ---------- */
+function $(id) { return document.getElementById(id); }
+var dropzone = $("dropzone"), fileInput = $("file-input"), errorBox = $("error-box"),
+    warnBox = $("warn-box"), beforeWrap = $("before-wrap"), beforeImg = $("before-img"),
+    afterWrap = $("after-wrap"), afterImg = $("after-img"), settings = $("settings"),
+    widthInput = $("width-input"), heightInput = $("height-input"), lockRatio = $("lock-ratio"),
+    formatSelect = $("format-select"), qualityRange = $("quality-range"),
+    qualityValue = $("quality-value"), qualityBlock = $("quality-block"),
+    downloadBtn = $("download-btn"), resetBtn = $("reset-btn"), statusLine = $("status-line");
+
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.classList.add("show");
+}
+function clearError() {
+  errorBox.textContent = "";
+  errorBox.classList.remove("show");
+}
+function showWarn(message) {
+  warnBox.textContent = message;
+  warnBox.classList.add("show");
+}
+function clearWarn() {
+  warnBox.textContent = "";
+  warnBox.classList.remove("show");
+}
+function setStatus(message) { statusLine.textContent = message; }
+
+/* ---------- Chargement d'une image ---------- */
+function revoke(url) { if (url) URL.revokeObjectURL(url); }
+
+function loadFile(file) {
+  clearError(); clearWarn();
+  if (!file) return;
+  if (!file.type || file.type.indexOf("image/") !== 0) {
+    showError("« " + file.name + " » n'est pas une image. Choisis un fichier image (JPEG, PNG, WebP, GIF…).");
+    setStatus("Fichier refusé : ce n'est pas une image.");
+    return;
+  }
+  if (file.size > MAX_FILE_BYTES) {
+    showError("« " + file.name + " » fait " + formatBytes(file.size) +
+      ", au-delà de la limite de " + formatBytes(MAX_FILE_BYTES) +
+      " pour un traitement fluide dans le navigateur. Réduis-la d'abord ou choisis une autre image.");
+    setStatus("Fichier trop lourd (30 Mo max).");
+    return;
+  }
+
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function () {
+    // Remplace l'ancien état proprement.
+    revoke(state.origUrl); revoke(state.outUrl);
+    state.file = file; state.img = img; state.origUrl = url;
+    state.outUrl = null; state.outBlob = null; state.outType = null;
+
+    beforeImg.src = url;
+    beforeImg.alt = "Aperçu de l'image originale : " + file.name;
+    $("orig-name").textContent = file.name;
+    $("orig-dims").textContent = img.naturalWidth + " × " + img.naturalHeight + " px";
+    $("orig-size").textContent = formatBytes(file.size);
+    $("orig-type").textContent = file.type || "image";
+    beforeWrap.classList.remove("hidden");
+
+    widthInput.value = img.naturalWidth;
+    heightInput.value = img.naturalHeight;
+    settings.disabled = false;
+    resetBtn.disabled = false;
+    updateQualityState();
+
+    if (img.naturalWidth * img.naturalHeight > MAX_PIXELS) {
+      showWarn("Image très grande (" + img.naturalWidth + " × " + img.naturalHeight +
+        " px) : le traitement peut être lent. Réduis les dimensions si le navigateur peine.");
+    }
+    setStatus("Image chargée localement. Ajuste les réglages : le résultat se régénère automatiquement.");
+    scheduleProcess();
+  };
+  img.onerror = function () {
+    revoke(url);
+    showError("Impossible de lire « " + file.name + " ». Le fichier est peut-être corrompu ou dans un format que ton navigateur ne sait pas décoder.");
+    setStatus("Échec de lecture de l'image.");
+  };
+  img.src = url;
+}
+
+/* ---------- Réglages ---------- */
+function updateQualityState() {
+  var isPng = formatSelect.value === "image/png";
+  qualityRange.disabled = isPng;
+  qualityBlock.classList.toggle("is-disabled", isPng);
+  qualityValue.textContent = qualityRange.value + " %";
+}
+
+function syncFromWidth() {
+  if (!state.img || !lockRatio.checked) return;
+  var w = clampDim(widthInput.value);
+  if (w === null) return;
+  heightInput.value = heightForWidth(w, state.img.naturalWidth, state.img.naturalHeight);
+}
+function syncFromHeight() {
+  if (!state.img || !lockRatio.checked) return;
+  var h = clampDim(heightInput.value);
+  if (h === null) return;
+  widthInput.value = widthForHeight(h, state.img.naturalWidth, state.img.naturalHeight);
+}
+
+/* ---------- Traitement canvas ---------- */
+var debounceTimer = null;
+function scheduleProcess() {
+  if (!state.img) return;
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(processImage, 250);
+}
+
+function processImage() {
+  if (!state.img || !state.file) return;
+  clearError(); clearWarn();
+
+  var width = clampDim(widthInput.value);
+  var height = clampDim(heightInput.value);
+  if (width === null || height === null || width < 1 || height < 1) {
+    showError("Dimensions invalides : largeur et hauteur doivent être des nombres entre 1 et " + MAX_DIM + " px.");
+    return;
+  }
+  // Reflète les valeurs bornées dans les champs.
+  widthInput.value = width;
+  heightInput.value = height;
+
+  if (width * height > MAX_PIXELS) {
+    showError("Dimensions de sortie trop grandes (" + width + " × " + height + " px) : " +
+      "le canvas du navigateur risque de manquer de mémoire. Réduis la largeur ou la hauteur.");
+    return;
+  }
+
+  var format = formatSelect.value;
+  var quality = Number(qualityRange.value) / 100;
+  var generation = ++state.generation;
+  setStatus("Traitement en cours, localement dans ton navigateur…");
+
+  var canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) {
+    showError("Ton navigateur n'a pas pu créer le canvas de traitement.");
+    return;
+  }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  if (format === "image/jpeg") {
+    // JPEG ne gère pas la transparence : fond blanc plutôt que noir.
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+  }
+  try {
+    ctx.drawImage(state.img, 0, 0, width, height);
+  } catch (err) {
+    showError("Échec du dessin de l'image (trop grande pour le canvas ?). Essaie des dimensions plus petites.");
+    return;
+  }
+
+  canvas.toBlob(function (blob) {
+    if (generation !== state.generation) return; // un réglage plus récent a pris le relais
+    if (!blob) {
+      showError("Le navigateur n'a pas pu produire l'image de sortie. Essaie un autre format ou des dimensions plus petites.");
+      setStatus("Échec de génération du résultat.");
+      return;
+    }
+    revoke(state.outUrl);
+    state.outBlob = blob;
+    state.outType = blob.type || format;
+    state.outUrl = URL.createObjectURL(blob);
+    afterImg.src = state.outUrl;
+    afterImg.alt = "Aperçu de l'image compressée (" + width + " × " + height + " px, " + formatBytes(blob.size) + ")";
+    afterWrap.classList.remove("hidden");
+
+    var saving = computeSaving(state.file.size, blob.size);
+    var pctText = Math.abs(saving.pct).toFixed(1).replace(".", ",") + " %";
+    var savingText = saving.diffBytes >= 0
+      ? "−" + pctText + " (−" + formatBytes(saving.diffBytes) + ")"
+      : "+" + pctText + " (+" + formatBytes(-saving.diffBytes) + ", plus lourd que l'original)";
+
+    $("out-dims").textContent = width + " × " + height + " px";
+    $("out-size").textContent = formatBytes(blob.size);
+    $("out-saving").textContent = savingText;
+
+    var pillDims = $("pill-dims"), pillSize = $("pill-size"), pillSaving = $("pill-saving");
+    pillDims.textContent = width + " × " + height + " px";
+    pillSize.textContent = formatBytes(state.file.size) + " → " + formatBytes(blob.size);
+    pillSaving.textContent = (saving.diffBytes >= 0 ? "Économie " : "Perte ") + pctText;
+    pillSaving.className = "pill " + (saving.diffBytes >= 0 ? "ok" : "warn");
+    pillSize.className = "pill " + (saving.diffBytes >= 0 ? "ok" : "warn");
+
+    if (state.outType !== format) {
+      // Ex. WebP demandé mais non supporté à l'encodage : toBlob retombe en PNG.
+      showWarn("Ton navigateur ne sait pas encoder en " + extensionForType(format).toUpperCase() +
+        " : le fichier produit est en " + extensionForType(state.outType).toUpperCase() +
+        ". Le téléchargement utilisera la bonne extension.");
+    }
+    downloadBtn.disabled = false;
+    setStatus("Résultat prêt : " + width + " × " + height + " px, " + formatBytes(blob.size) +
+      " (" + savingText + "). Tout est resté sur ton appareil.");
+  }, format, format === "image/png" ? undefined : quality);
+}
+
+/* ---------- Téléchargement & réinitialisation ---------- */
+downloadBtn.addEventListener("click", function () {
+  if (!state.outBlob || !state.file) return;
+  var url = URL.createObjectURL(state.outBlob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = outputFileName(state.file.name, state.outType || formatSelect.value);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  setStatus("Téléchargement lancé : " + a.download);
+});
+
+function resetAll() {
+  state.generation++;
+  clearTimeout(debounceTimer);
+  revoke(state.origUrl); revoke(state.outUrl);
+  state.file = null; state.img = null; state.origUrl = null;
+  state.outUrl = null; state.outBlob = null; state.outType = null;
+  fileInput.value = "";
+  beforeImg.removeAttribute("src");
+  afterImg.removeAttribute("src");
+  beforeWrap.classList.add("hidden");
+  afterWrap.classList.add("hidden");
+  widthInput.value = ""; heightInput.value = "";
+  settings.disabled = true;
+  downloadBtn.disabled = true;
+  resetBtn.disabled = true;
+  clearError(); clearWarn();
+  setStatus("Dépose une image pour commencer — elle restera sur ton appareil.");
+  dropzone.focus();
+}
+resetBtn.addEventListener("click", resetAll);
+
+/* ---------- Événements : dépôt & sélection ---------- */
+dropzone.addEventListener("click", function () { fileInput.click(); });
+dropzone.addEventListener("keydown", function (event) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    fileInput.click();
+  }
+});
+fileInput.addEventListener("change", function () {
+  if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
+});
+["dragenter", "dragover"].forEach(function (type) {
+  dropzone.addEventListener(type, function (event) {
+    event.preventDefault();
+    dropzone.classList.add("drag");
+  });
+});
+dropzone.addEventListener("dragleave", function (event) {
+  event.preventDefault();
+  dropzone.classList.remove("drag");
+});
+dropzone.addEventListener("drop", function (event) {
+  event.preventDefault();
+  dropzone.classList.remove("drag");
+  var files = event.dataTransfer && event.dataTransfer.files;
+  if (files && files[0]) loadFile(files[0]);
+  else showError("Aucun fichier détecté dans le dépôt. Glisse une image depuis tes fichiers.");
+});
+// Évite que le navigateur ouvre l'image si on la lâche à côté de la zone.
+["dragover", "drop"].forEach(function (type) {
+  document.addEventListener(type, function (event) { event.preventDefault(); });
+});
+
+/* ---------- Événements : réglages (régénération auto) ---------- */
+widthInput.addEventListener("input", function () { syncFromWidth(); scheduleProcess(); });
+heightInput.addEventListener("input", function () { syncFromHeight(); scheduleProcess(); });
+lockRatio.addEventListener("change", function () { syncFromWidth(); scheduleProcess(); });
+formatSelect.addEventListener("change", function () { updateQualityState(); scheduleProcess(); });
+qualityRange.addEventListener("input", function () {
+  qualityValue.textContent = qualityRange.value + " %";
+  scheduleProcess();
+});
+document.querySelectorAll("[data-preset]").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    if (!state.img) return;
+    var value = Number(chip.getAttribute("data-value"));
+    if (chip.getAttribute("data-preset") === "pct") {
+      var dims = dimsForPercent(value, state.img.naturalWidth, state.img.naturalHeight);
+      widthInput.value = dims.width;
+      heightInput.value = dims.height;
+    } else {
+      var w = Math.min(value, MAX_DIM);
+      widthInput.value = w;
+      heightInput.value = heightForWidth(w, state.img.naturalWidth, state.img.naturalHeight);
+    }
+    scheduleProcess();
+  });
+});
+
+updateQualityState();
+</script>
+</body>
+</html>
