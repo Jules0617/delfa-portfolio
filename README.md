@@ -1,10 +1,7 @@
 # Delfa Frost — Portfolio
 
-Portfolio de **Delfa Frost**, développeur API & intelligence artificielle.
-Interface éditoriale claire : papier chaud, encre, un accent, typographie serif.
-Conçue avec les principes de Refactoring UI, On Web Typography, Don't Make Me
-Think, The Design of Everyday Things, les Human Interface Guidelines,
-Microinteractions, Top Design, Lean UX et la Steve Jobs Design Review.
+Portfolio premium de **Delfa Frost**, développeur API & intelligence artificielle.
+Refonte intégrale : identité « Frost Signal », motion design avancé, fond WebGL interactif.
 
 **En ligne : https://delfa-portfolio.vercel.app**
 
@@ -16,26 +13,36 @@ Microinteractions, Top Design, Lean UX et la Steve Jobs Design Review.
 | **Delfa API** | Plateforme REST API gratuite — 98+ endpoints, IA, médias, anime, outils développeur | https://delfaapi.vercel.app/ |
 | **PixelForge** | Génération et édition d'images par IA en 4K | https://delfa-web.vercel.app/ |
 
-## Choix d'interface
+## Expérience & motion design
 
-- Hiérarchie par taille, poids et espace — pas par effets
-- Un seul accent de couleur, utilisé avec parcimonie
-- Aucun préloader, aucun fond animé, aucun curseur personnalisé
-- Micro-interactions fonctionnelles uniquement (150–250 ms)
-- Cibles tactiles ≥ 44 px, contrastes AA, focus visibles
-- `prefers-reduced-motion` respecté, contenu lisible sans JavaScript
+- Préloader cinématographique (logo, compteur, rideau)
+- Hero typographique géant animé lettre par lettre (GSAP)
+- Fond **WebGL** custom (shader aurore glacée réactif à la souris, fallback statique mobile)
+- Smooth scroll **Lenis**, révélations et parallax **GSAP ScrollTrigger**
+- Curseur personnalisé, boutons magnétiques, cartes projets en tilt 3D avec reflet
+- Marquee infini, compteurs animés, menu mobile plein écran animé
+- Respect de `prefers-reduced-motion`, contenu visible sans JS (amélioration progressive)
 
 ## Architecture
 
-Site statique sans build, servi par Vercel avec déploiement continu depuis
-GitHub (`main`). JavaScript minimal : menu mobile et année du pied de page.
+Site statique moderne, sans build — servi directement par Vercel avec déploiement
+continu depuis GitHub (`main`). Pas de framework : GSAP, ScrollTrigger et Lenis
+sont chargés via CDN, le reste est du code maison léger et maintenable.
 
 ```
-index.html                 Structure et contenu (SEO, Open Graph, JSON-LD)
-assets/styles.css          Interface éditoriale, responsive, accessibilité
-assets/app.js              Menu mobile, année
-assets/logo.svg            Logo Delfa Frost (monochrome + accent)
-assets/project-*.svg       Visuels des trois projets
-vercel.json                En-têtes de sécurité, URLs propres
+index.html            Structure et contenu (SEO, Open Graph, JSON-LD)
+assets/styles.css     Identité visuelle, responsive, accessibilité
+assets/app.js         Motion design, WebGL, interactions
+assets/logo.svg       Logo original Delfa Frost (nav, footer, favicon)
+assets/project-*.svg  Visuels originaux des 3 projets
+vercel.json           Headers de sécurité, clean URLs
+```
+
+## Développement local
+
+```bash
+npx serve .
+# ou
+python3 -m http.server 8000
 ```
 

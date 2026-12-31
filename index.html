@@ -3,196 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Delfa Frost — Développeur API &amp; IA</title>
-<meta name="description" content="Portfolio de Delfa Frost, développeur API et IA : Delfa API Studio (302 API vérifiées), Delfa API, PixelForge.">
+<title>Delfa Frost — Développeur API &amp; Intelligence Artificielle</title>
+<meta name="description" content="Portfolio de Delfa Frost, développeur de plateformes API REST et d'outils IA : Delfa API Studio (302 API vérifiées), Delfa API (98+ endpoints) et PixelForge (images IA 4K).">
+<meta name="author" content="Delfa Frost">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://delfa-portfolio.vercel.app/">
 <meta property="og:title" content="Delfa Frost — Développeur API &amp; IA">
-<meta property="og:description" content="Je construis des API et des outils que les développeurs utilisent vraiment : 302 API vérifiées, génération d’images 4K.">
+<meta property="og:description" content="Je construis des plateformes API et des outils IA utilisés par des développeurs : 302 API vérifiées, 98+ endpoints, génération d'images 4K.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://delfa-portfolio.vercel.app/">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<meta property="og:image" content="https://delfa-portfolio.vercel.app/assets/project-studio.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Delfa Frost — Développeur API &amp; IA">
+<meta name="twitter:description" content="Plateformes API REST et outils IA : Delfa API Studio, Delfa API, PixelForge.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Delfa Frost","jobTitle":"Développeur API & IA","url":"https://delfa-portfolio.vercel.app/","sameAs":["https://github.com/Jules0617"]}
+{"@context":"https://schema.org","@type":"Person","name":"Delfa Frost","jobTitle":"Développeur API & Intelligence Artificielle","url":"https://delfa-portfolio.vercel.app/","sameAs":["https://github.com/Jules0617"],"knowsAbout":["REST API","Intelligence artificielle","JavaScript","TypeScript","Python","Node.js","Serverless","Vercel"]}
 </script>
 </head>
 <body>
 <a class="skip-link" href="#projets">Aller aux projets</a>
 
-<header class="site-header">
-  <div class="wrap header-in">
-    <a class="brand" href="/" aria-label="Delfa Frost, retour à l’accueil">
-      <img src="/assets/logo.svg" alt="" width="34" height="34">
-      <span>Delfa Frost</span>
-    </a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
-    <nav aria-label="Navigation principale">
-      <ul class="nav-list" id="nav-list">
-        <li><a href="#projets">Projets</a></li>
-        <li><a href="#apropos">À propos</a></li>
-        <li><a class="nav-github" href="https://github.com/Jules0617" target="_blank" rel="noopener">GitHub&nbsp;↗</a></li>
-      </ul>
-    </nav>
+<!-- Préloader cinématographique (amélioration progressive : masqué sans JS) -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <img class="preloader-logo" src="assets/logo.svg" alt="" width="84" height="84">
+    <div class="preloader-name"><span>DELFA</span><span class="preloader-name-accent">FROST</span></div>
+    <div class="preloader-bar"><i id="preloaderBar"></i></div>
+    <div class="preloader-count"><span id="preloaderCount">0</span>%</div>
+  </div>
+  <div class="preloader-curtain"></div>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span>Voir</span></div>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <a class="brand magnetic" href="#top" aria-label="Delfa Frost — retour en haut">
+    <img src="assets/logo.svg" alt="Logo Delfa Frost" width="42" height="42">
+    <span class="brand-text">DELFA<em>FROST</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Navigation principale">
+    <a href="#projets"><sup>01</sup>Projets</a>
+    <a href="#expertise"><sup>02</sup>Expertise</a>
+    <a href="#apropos"><sup>03</sup>À propos</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn btn-outline magnetic" href="https://github.com/Jules0617" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
   </div>
 </header>
 
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav aria-label="Menu mobile">
+    <a href="#projets"><sup>01</sup>Projets</a>
+    <a href="#expertise"><sup>02</sup>Expertise</a>
+    <a href="#apropos"><sup>03</sup>À propos</a>
+    <a class="mobile-menu-github" href="https://github.com/Jules0617" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <p class="mobile-menu-foot">Delfa Frost — API &amp; IA</p>
+</div>
+
 <main>
-  <!-- Accueil -->
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <p class="kicker">Delfa Frost · Développeur API &amp; intelligence artificielle</p>
-    <h1 id="hero-title">Je construis des API et des outils que les développeurs <em>utilisent vraiment.</em></h1>
-    <div class="hero-grid">
-      <p class="lead">Mon travail le plus connu, <a href="https://delfa-api-studio.vercel.app/">Delfa API Studio</a>, rassemble <strong>302 API vérifiées</strong> derrière une seule passerelle : on choisit un endpoint, on le teste en direct, on copie le code.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projets">Voir les projets</a>
-        <a class="btn btn-secondary" href="https://github.com/Jules0617" target="_blank" rel="noopener">Mon GitHub&nbsp;↗</a>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <canvas id="webgl" aria-hidden="true"></canvas>
+    <div class="hero-fallback" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="hero-side hero-side-left" aria-hidden="true">PORTFOLIO — 2026</div>
+    <div class="hero-side hero-side-right" aria-hidden="true">API · IA · PRODUITS WEB</div>
+
+    <div class="hero-content">
+      <p class="hero-kicker reveal-hero"><span class="pulse-dot" aria-hidden="true"></span> Disponible pour de nouveaux projets</p>
+      <h1 class="hero-title" aria-label="Delfa Frost">
+        <span class="hero-line" data-split>DELFA</span>
+        <span class="hero-line hero-line-outline" data-split>FROST</span>
+      </h1>
+      <div class="hero-sub">
+        <p class="hero-role reveal-hero">Développeur <strong>API</strong> &amp; <strong>Intelligence Artificielle</strong></p>
+        <p class="hero-desc reveal-hero">Je construis des plateformes API REST et des outils IA prêts à l'emploi pour les développeurs : des centaines d'endpoints vérifiés, des portails de test en direct et de la génération d'images 4K.</p>
+        <div class="hero-cta reveal-hero">
+          <a class="btn btn-primary magnetic" href="#projets">Explorer les projets <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/Jules0617" target="_blank" rel="noopener">Mon GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
 
-    <dl class="facts" aria-label="Chiffres clés">
-      <div><dt>302</dt><dd>API vérifiées dans le catalogue</dd></div>
-      <div><dt>98+</dt><dd>endpoints sur Delfa API</dd></div>
-      <div><dt>4K</dt><dd>images générées par PixelForge</dd></div>
-      <div><dt>24/7</dt><dd>passerelle API en ligne</dd></div>
-    </dl>
-
-    <nav class="index-strip" aria-label="Sommaire des projets">
-      <span class="index-label">Sommaire</span>
-      <ol>
-        <li><a href="#projet-studio"><span>01</span> API Studio</a></li>
-        <li><a href="#projet-api"><span>02</span> Delfa API</a></li>
-        <li><a href="#projet-pixelforge"><span>03</span> PixelForge</a></li>
-        </ol>
-    </nav>
+    <div class="hero-stats" role="list" aria-label="Chiffres clés">
+      <div class="hero-stat" role="listitem"><b><span data-count="302">302</span></b><span>API vérifiées</span></div>
+      <div class="hero-stat" role="listitem"><b><span data-count="98">98</span>+</b><span>Endpoints publiés</span></div>
+      <div class="hero-stat" role="listitem"><b>4K</b><span>Images générées par IA</span></div>
+      <div class="hero-stat" role="listitem"><b>24/7</b><span>Passerelle en ligne</span></div>
+    </div>
+    <a class="scroll-hint" href="#projets" aria-label="Défiler vers les projets"><span></span>Scroll</a>
   </section>
 
-  <!-- Projets phares -->
-  <section class="section wrap" id="projets" aria-labelledby="projets-title">
-    <header class="section-head">
-      <p class="kicker">Projets phares</p>
-      <h2 id="projets-title">Trois produits en production</h2>
-      <p>Chacun répond à un problème précis. Les liens mènent aux sites réels, pas à des maquettes.</p>
-    </header>
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>REST API ✦ IA GÉNÉRATIVE ✦ 302 API VÉRIFIÉES ✦ IMAGES 4K ✦ SERVERLESS ✦ LIVE TESTING ✦&nbsp;</span>
+      <span>REST API ✦ IA GÉNÉRATIVE ✦ 302 API VÉRIFIÉES ✦ IMAGES 4K ✦ SERVERLESS ✦ LIVE TESTING ✦&nbsp;</span>
+    </div>
+  </div>
 
-    <article class="project" id="projet-studio">
-      <figure class="project-figure">
-        <a href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener" aria-label="Ouvrir Delfa API Studio">
-          <img src="/assets/project-studio.svg" alt="Aperçu du portail Delfa API Studio : catégories d’API et exemples de requêtes" width="900" height="600" loading="lazy">
-        </a>
-        <figcaption>Le portail développeur : catégories, endpoints vérifiés, exemples prêts à copier.</figcaption>
-      </figure>
-      <div class="project-text">
-        <p class="project-num">01 — Portail développeur</p>
+  <!-- ============ PROJETS ============ -->
+  <section class="section projects" id="projets">
+    <div class="section-head">
+      <p class="section-index"><span>01</span> — Portfolio</p>
+      <h2 class="section-title" data-reveal>Projets <em>en ligne</em></h2>
+      <p class="section-lead" data-reveal>Trois produits déployés sur Vercel, utilisés par des développeurs et des créateurs. Clique pour les essayer en direct.</p>
+    </div>
+
+    <article class="project" data-reveal>
+      <a class="project-visual tilt" href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener" aria-label="Visiter Delfa API Studio (nouvel onglet)">
+        <img src="assets/project-studio.svg" alt="Interface du portail développeur Delfa API Studio : catégories, endpoints testés en direct et exemples de code" width="1200" height="800" loading="lazy">
+        <span class="project-visual-shine" aria-hidden="true"></span>
+        <span class="project-badge">● Live</span>
+      </a>
+      <div class="project-body">
+        <p class="project-num">/ 01</p>
         <h3>Delfa API Studio</h3>
-        <p>Intégrer dix services différents, c’est dix documentations, dix clés et dix formats d’erreur. Ici, tout passe par <strong>une seule passerelle</strong> : IA générative (Gemini, Mistral, Groq, Kimi), images, recherche, musique et utilitaires.</p>
-        <p>Le point auquel je tiens : chaque endpoint affiché a <strong>répondu avec succès</strong> à une validation automatique. Si une API tombe, elle sort du catalogue au lieu de faire perdre du temps aux autres.</p>
-        <ul class="project-facts">
-          <li><strong>302</strong> API vérifiées</li>
-          <li><strong>10</strong> catégories</li>
-          <li>Exemples JavaScript, Python, cURL</li>
-        </ul>
-        <p><a class="text-link" href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener">Tester une API en direct&nbsp;→</a></p>
+        <p class="project-kind">Portail développeur REST API</p>
+        <p>Explore, teste et intègre des centaines de services depuis un portail moderne : IA générative (Gemini, Mistral, Groq, Kimi…), création d'images, recherche, musique et utilitaires développeur. Chaque endpoint affiché a passé une validation automatique en direct, avec exemples JavaScript, Python et cURL prêts à copier.</p>
+        <ul class="tags"><li>REST API</li><li>IA</li><li>Live Testing</li><li>JavaScript</li><li>Python</li></ul>
+        <div class="project-foot">
+          <span class="project-metric"><b>302</b> API vérifiées · <b>10</b> catégories</span>
+          <a class="project-link magnetic" href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener">Visiter le site <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </article>
 
-    <article class="project project-reverse" id="projet-api">
-      <figure class="project-figure">
-        <a href="https://delfaapi.vercel.app/" target="_blank" rel="noopener" aria-label="Ouvrir Delfa API">
-          <img src="/assets/project-api.svg" alt="Schéma du réseau Delfa API reliant IA, médias, anime et outils" width="900" height="600" loading="lazy">
-        </a>
-        <figcaption>Une plateforme pensée d’abord pour le mobile, là où la plupart de ses utilisateurs codent.</figcaption>
-      </figure>
-      <div class="project-text">
-        <p class="project-num">02 — Plateforme REST gratuite</p>
+    <article class="project project-reverse" data-reveal>
+      <a class="project-visual tilt" href="https://delfaapi.vercel.app/" target="_blank" rel="noopener" aria-label="Visiter Delfa API (nouvel onglet)">
+        <img src="assets/project-api.svg" alt="Visualisation réseau de Delfa API : un cœur API connecté aux catégories IA, médias, anime et outils" width="1200" height="800" loading="lazy">
+        <span class="project-visual-shine" aria-hidden="true"></span>
+        <span class="project-badge">● Live</span>
+      </a>
+      <div class="project-body">
+        <p class="project-num">/ 02</p>
         <h3>Delfa API</h3>
-        <p>La première version de mon idée : une API REST <strong>gratuite et ouverte</strong> pour l’IA, les médias, l’anime et les outils du quotidien. Pas d’inscription compliquée, un testeur intégré, et des réponses rapides même sur un téléphone modeste.</p>
-        <p>C’est le projet qui m’a appris l’essentiel : la fiabilité compte plus que le nombre d’endpoints. Mieux vaut 98 routes qui répondent que 500 qui plantent.</p>
-        <ul class="project-facts">
-          <li><strong>98+</strong> endpoints</li>
-          <li><strong>9</strong> catégories</li>
-          <li>Testeur intégré, résultats en temps réel</li>
-        </ul>
-        <p><a class="text-link" href="https://delfaapi.vercel.app/" target="_blank" rel="noopener">Explorer les endpoints&nbsp;→</a></p>
+        <p class="project-kind">Plateforme REST API gratuite</p>
+        <p>Une plateforme API élégante, rapide et ouverte pour l'IA, les médias, l'anime et les outils développeur. Testeur d'endpoints intégré avec résultats en temps réel, interface pensée pour le mobile et infrastructure optimisée pour des réponses rapides.</p>
+        <ul class="tags"><li>API gratuite</li><li>IA</li><li>Médias</li><li>Anime</li><li>Mobile-first</li></ul>
+        <div class="project-foot">
+          <span class="project-metric"><b>98+</b> endpoints · <b>9</b> catégories</span>
+          <a class="project-link magnetic" href="https://delfaapi.vercel.app/" target="_blank" rel="noopener">Visiter le site <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </article>
 
-    <article class="project" id="projet-pixelforge">
-      <figure class="project-figure">
-        <a href="https://delfa-web.vercel.app/" target="_blank" rel="noopener" aria-label="Ouvrir PixelForge">
-          <img src="/assets/project-pixelforge.svg" alt="Aperçu de PixelForge : paysage généré par IA et outils d’édition 4K" width="900" height="600" loading="lazy">
-        </a>
-        <figcaption>Générer, retoucher, agrandir : le tout sans quitter la page.</figcaption>
-      </figure>
-      <div class="project-text">
-        <p class="project-num">03 — Image IA</p>
+    <article class="project" data-reveal>
+      <a class="project-visual tilt" href="https://delfa-web.vercel.app/" target="_blank" rel="noopener" aria-label="Visiter PixelForge (nouvel onglet)">
+        <img src="assets/project-pixelforge.svg" alt="Composition PixelForge : paysage généré par IA au crépuscule, cadre d'édition et barre d'outils 4K" width="1200" height="800" loading="lazy">
+        <span class="project-visual-shine" aria-hidden="true"></span>
+        <span class="project-badge">● Live</span>
+      </a>
+      <div class="project-body">
+        <p class="project-num">/ 03</p>
         <h3>PixelForge</h3>
-        <p>Décrire une image, l’obtenir en <strong>4K (3840 × 2160)</strong>, puis la retoucher sur place : améliorer, recolorer, supprimer un élément, agrandir. J’ai voulu un outil que quelqu’un qui n’a jamais touché à l’IA peut utiliser en une minute.</p>
-        <p>La galerie d’inspirations sert de point de départ quand on ne sait pas quoi écrire comme prompt — c’est souvent là que les gens bloquent.</p>
-        <ul class="project-facts">
-          <li><strong>3840 × 2160</strong> en sortie</li>
-          <li><strong>6</strong> outils d’édition</li>
-          <li>Galerie d’inspirations</li>
-        </ul>
-        <p><a class="text-link" href="https://delfa-web.vercel.app/" target="_blank" rel="noopener">Créer une image&nbsp;→</a></p>
+        <p class="project-kind">Génération d'images par IA</p>
+        <p>Crée des images extraordinaires en quelques secondes, en résolution 4K, à partir d'une simple description. PixelForge génère, modifie et améliore tes visuels : upscale 4K, recoloration, suppression d'éléments, galerie d'inspirations de la communauté.</p>
+        <ul class="tags"><li>Image IA</li><li>4K</li><li>Édition</li><li>Galerie</li></ul>
+        <div class="project-foot">
+          <span class="project-metric"><b>3840×2160</b> · 6 outils d'édition</span>
+          <a class="project-link magnetic" href="https://delfa-web.vercel.app/" target="_blank" rel="noopener">Visiter le site <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </article>
   </section>
 
-  <!-- Expertise -->
-  <section class="section wrap" id="expertise" aria-labelledby="expertise-title">
-    <header class="section-head">
-      <p class="kicker">Expertise</p>
-      <h2 id="expertise-title">Ce que je sais faire</h2>
-    </header>
-    <div class="expertise-grid">
-      <div>
+  <!-- ============ EXPERTISE ============ -->
+  <section class="section expertise" id="expertise">
+    <div class="section-head">
+      <p class="section-index"><span>02</span> — Expertise</p>
+      <h2 class="section-title" data-reveal>Ce que je sais <em>construire</em></h2>
+      <p class="section-lead" data-reveal>Des produits complets, de l'API au déploiement, pensés pour être rapides, fiables et agréables à utiliser.</p>
+    </div>
+    <div class="expertise-list">
+      <div class="expertise-row" data-reveal>
+        <span class="expertise-num">01</span>
         <h3>Plateformes API REST</h3>
-        <p>Passerelles, validation automatique des endpoints, documentation qu’on peut tester sans quitter la page.</p>
+        <p>Conception de passerelles API, validation automatique des endpoints, documentation interactive et exemples de code multi-langages.</p>
+        <span class="expertise-arrow" aria-hidden="true">↗</span>
       </div>
-      <div>
+      <div class="expertise-row" data-reveal>
+        <span class="expertise-num">02</span>
         <h3>Intégration IA</h3>
-        <p>Texte, image et vidéo : brancher des modèles modernes dans un produit simple, sans exposer de clé côté navigateur.</p>
+        <p>Connexion de modèles IA modernes (texte, image, vidéo) dans des produits web simples à utiliser, sans exposer de clé côté navigateur.</p>
+        <span class="expertise-arrow" aria-hidden="true">↗</span>
       </div>
-      <div>
-        <h3>Web rapide, mobile d’abord</h3>
-        <p>Des pages légères qui répondent vite, pensées pour les téléphones et les connexions réelles, pas pour les démos.</p>
+      <div class="expertise-row" data-reveal>
+        <span class="expertise-num">03</span>
+        <h3>Web rapide &amp; mobile</h3>
+        <p>Interfaces fluides et tactiles, optimisées pour tous les écrans, avec des temps de réponse courts.</p>
+        <span class="expertise-arrow" aria-hidden="true">↗</span>
       </div>
-      <div>
+      <div class="expertise-row" data-reveal>
+        <span class="expertise-num">04</span>
         <h3>Déploiement cloud</h3>
-        <p>Vercel et fonctions serverless, déploiement continu depuis GitHub, services en ligne jour et nuit.</p>
+        <p>Mise en production sur Vercel avec fonctions serverless, déploiement continu depuis GitHub et disponibilité 24/7.</p>
+        <span class="expertise-arrow" aria-hidden="true">↗</span>
       </div>
     </div>
-    <p class="tech-line">Au quotidien&nbsp;: JavaScript · TypeScript · Python · Node.js · REST · Serverless · Vercel · GitHub</p>
+    <ul class="chips" data-reveal aria-label="Technologies">
+      <li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Node.js</li><li>REST API</li>
+      <li>Serverless</li><li>Vercel</li><li>GitHub</li><li>IA générative</li>
+    </ul>
   </section>
 
-  <!-- À propos -->
-  <section class="section wrap" id="apropos" aria-labelledby="apropos-title">
+  <!-- ============ À PROPOS ============ -->
+  <section class="section about" id="apropos">
+    <div class="section-head">
+      <p class="section-index"><span>03</span> — À propos</p>
+      <h2 class="section-title" data-reveal>Derrière <em>les API</em></h2>
+    </div>
     <div class="about-grid">
-      <header class="section-head">
-        <p class="kicker">À propos</p>
-        <h2 id="apropos-title">Derrière les API</h2>
-      </header>
-      <div class="prose">
-        <p class="pull">«&nbsp;Mieux vaut 98 routes qui répondent que 500 qui plantent.&nbsp;»</p>
-        <p>Bonjour, moi c’est Delfa. Je développe des API et des outils IA, avec une obsession simple : que ça marche quand quelqu’un d’autre s’en sert. C’est pour ça que mes catalogues ne montrent que des endpoints vérifiés, et que je préfère publier peu de choses, mais qui tiennent.</p>
-        <p>Je publie, je mesure ce qui casse, je corrige. Delfa API est devenu Delfa API Studio comme ça, et PixelForge continue d’évoluer au fil des retours.</p>
+      <div class="about-big" data-reveal>
+        <p>Bonjour, moi c'est <strong>Delfa</strong>. Développeur passionné par les <em>API</em> et l'<em>intelligence artificielle</em>, je crée des outils qui permettent à d'autres développeurs de construire plus vite.</p>
+      </div>
+      <div class="about-text" data-reveal>
+        <p>Mes plateformes <strong>Delfa API Studio</strong> et <strong>Delfa API</strong> rassemblent des endpoints vérifiés en continu, tandis que <strong>PixelForge</strong> met la génération d'images IA 4K à portée de tous.</p>
+        <p>Mon objectif : des produits <strong>gratuits, rapides et fiables</strong>, déployés en production et améliorés en permanence — une seule passerelle, des centaines de services prêts à intégrer.</p>
+        <img class="about-logo" src="assets/logo.svg" alt="Logo Delfa Frost" width="72" height="72" loading="lazy">
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-in">
-    <p class="footer-brand"><img src="/assets/logo.svg" alt="" width="26" height="26"> Delfa Frost</p>
-    <p>© <span id="year">2026</span> Delfa Frost — Développeur API &amp; IA.</p>
-    <p><a href="#projets">Retour aux projets&nbsp;↑</a></p>
-  </div>
+<footer class="footer">
+  <a class="brand magnetic" href="#top" aria-label="Retour en haut de page">
+    <img src="assets/logo.svg" alt="" width="38" height="38">
+    <span class="brand-text">DELFA<em>FROST</em></span>
+  </a>
+  <p>© <span id="year">2026</span> Delfa Frost — Développeur API &amp; IA</p>
+  <a class="footer-top magnetic" href="#top">Retour en haut ↑</a>
 </footer>
 
-<script src="/assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>
