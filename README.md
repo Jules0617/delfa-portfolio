@@ -1,7 +1,10 @@
 # Delfa Frost — Portfolio
 
-Portfolio premium de **Delfa Frost**, développeur API & intelligence artificielle.
-Refonte intégrale : identité « Frost Signal », motion design avancé, fond WebGL interactif.
+Portfolio de **Delfa Frost**, développeur API & intelligence artificielle.
+Interface éditoriale claire : papier chaud, encre, un accent, typographie serif.
+Conçue avec les principes de Refactoring UI, On Web Typography, Don't Make Me
+Think, The Design of Everyday Things, les Human Interface Guidelines,
+Microinteractions, Top Design, Lean UX et la Steve Jobs Design Review.
 
 **En ligne : https://delfa-portfolio.vercel.app**
 
@@ -12,47 +15,28 @@ Refonte intégrale : identité « Frost Signal », motion design avancé, fond W
 | **Delfa API Studio** | Portail développeur REST API — 302 API vérifiées, test en direct, exemples JS/Python/cURL | https://delfa-api-studio.vercel.app/ |
 | **Delfa API** | Plateforme REST API gratuite — 98+ endpoints, IA, médias, anime, outils développeur | https://delfaapi.vercel.app/ |
 | **PixelForge** | Génération et édition d'images par IA en 4K | https://delfa-web.vercel.app/ |
-| **Delfa API Tester** | Testeur HTTP complet dans le navigateur (méthodes, en-têtes, JSON, historique) | https://delfa-portfolio.vercel.app/projets/api-tester/ |
-| **Delfa DevTools** | 7 outils développeur 100 % locaux (JSON, Base64, URL, UUID, mot de passe, timestamp, compteur) | https://delfa-portfolio.vercel.app/projets/devtools/ |
-| **Delfa QR Studio** | Générateur de QR codes personnalisables, export PNG jusqu'à 2048 px | https://delfa-portfolio.vercel.app/projets/qr-studio/ |
-| **Delfa Image Studio** | Compresseur et redimensionneur d'images 100 % local (JPEG/PNG/WebP) | https://delfa-portfolio.vercel.app/projets/image-studio/ |
 
-## Expérience & motion design
+## Choix d'interface
 
-- Préloader cinématographique (logo, compteur, rideau)
-- Hero typographique géant animé lettre par lettre (GSAP)
-- Fond **WebGL** custom (shader aurore glacée réactif à la souris, fallback statique mobile)
-- Smooth scroll **Lenis**, révélations et parallax **GSAP ScrollTrigger**
-- Curseur personnalisé, boutons magnétiques, cartes projets en tilt 3D avec reflet
-- Marquee infini, compteurs animés, menu mobile plein écran animé
-- Respect de `prefers-reduced-motion`, contenu visible sans JS (amélioration progressive)
+- Hiérarchie par taille, poids et espace — pas par effets
+- Un seul accent de couleur, utilisé avec parcimonie
+- Aucun préloader, aucun fond animé, aucun curseur personnalisé
+- Micro-interactions fonctionnelles uniquement (150–250 ms)
+- Cibles tactiles ≥ 44 px, contrastes AA, focus visibles
+- `prefers-reduced-motion` respecté, contenu lisible sans JavaScript
 
 ## Architecture
 
-Site statique moderne, sans build — servi directement par Vercel avec déploiement
-continu depuis GitHub (`main`). Pas de framework : GSAP, ScrollTrigger et Lenis
-sont chargés via CDN, le reste est du code maison léger et maintenable.
+Site statique sans build, servi par Vercel avec déploiement continu depuis
+GitHub (`main`). JavaScript minimal : menu mobile et année du pied de page.
 
 ```
-index.html            Structure et contenu (SEO, Open Graph, JSON-LD)
-assets/styles.css     Identité visuelle, responsive, accessibilité
-assets/app.js         Motion design, WebGL, interactions
-assets/logo.svg       Logo original Delfa Frost (nav, footer, favicon)
-assets/project-*.svg  Visuels originaux des 7 projets
-assets/tools.css      Style partagé des 4 outils (identité Frost Signal)
-projets/api-tester/   Testeur HTTP (fetch, historique localStorage)
-projets/devtools/     Boîte à outils développeur locale
-projets/qr-studio/    Générateur QR (canvas, export PNG)
-projets/image-studio/ Compression/redimensionnement d'images local
-vercel.json           Headers de sécurité, clean URLs
-```
-
-## Développement local
-
-```bash
-npx serve .
-# ou
-python3 -m http.server 8000
+index.html                 Structure et contenu (SEO, Open Graph, JSON-LD)
+assets/styles.css          Interface éditoriale, responsive, accessibilité
+assets/app.js              Menu mobile, année
+assets/logo.svg            Logo Delfa Frost (monochrome + accent)
+assets/project-*.svg       Visuels des trois projets
+vercel.json                En-têtes de sécurité, URLs propres
 ```
 
 ## Contact
