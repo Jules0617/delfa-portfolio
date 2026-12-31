@@ -39,6 +39,3 @@ assets/project-*.svg       Visuels des trois projets
 vercel.json                En-têtes de sécurité, URLs propres
 ```
 
-## Contact
-
-- GitHub : [@Jules0617](https://github.com/Jules0617)
