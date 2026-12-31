@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Interface stylisée du portail Delfa API Studio">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1030"/><stop offset=".55" stop-color="#1b1660"/><stop offset="1" stop-color="#06384a"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#5ee7ff"/></linearGradient>
+<radialGradient id="glow" cx=".78" cy=".16" r=".55"><stop offset="0" stop-color="#5ee7ff" stop-opacity=".55"/><stop offset="1" stop-color="#5ee7ff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="rgba(255,255,255,.07)"/></pattern>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/><rect width="1200" height="800" fill="url(#grid)"/><rect width="1200" height="800" fill="url(#glow)"/>
+<circle cx="1030" cy="110" r="210" fill="none" stroke="rgba(94,231,255,.35)" stroke-width="2"/><circle cx="1030" cy="110" r="145" fill="none" stroke="rgba(124,92,255,.45)" stroke-width="2" stroke-dasharray="8 14"/>
+<g font-family="monospace">
+<rect x="90" y="92" width="1020" height="616" rx="28" fill="rgba(5,8,20,.82)" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+<rect x="90" y="92" width="1020" height="64" rx="28" fill="rgba(255,255,255,.06)"/>
+<circle cx="132" cy="124" r="9" fill="#ff5f57"/><circle cx="164" cy="124" r="9" fill="#febc2e"/><circle cx="196" cy="124" r="9" fill="#28c840"/>
+<rect x="250" y="106" width="430" height="36" rx="18" fill="rgba(255,255,255,.08)"/><text x="276" y="130" fill="#aeb8e8" font-size="19">delfa-api-studio.vercel.app</text>
+<rect x="126" y="196" width="250" height="452" rx="20" fill="rgba(255,255,255,.045)" stroke="rgba(255,255,255,.12)"/>
+<text x="154" y="242" fill="#8ef6ff" font-size="20" font-weight="bold">CATÉGORIES</text>
+<g fill="#dfe6ff" font-size="21">
+<rect x="148" y="268" width="206" height="52" rx="14" fill="url(#acc)"/><text x="172" y="302" fill="#fff">✦ IA générative</text>
+<text x="172" y="366">◈ Images</text><text x="172" y="422">⌁ Recherche</text><text x="172" y="478">♪ Musique</text><text x="172" y="534">⚙ Utilitaires</text><text x="172" y="590">{} Développeur</text>
+</g>
+<g>
+<rect x="412" y="196" width="662" height="118" rx="20" fill="rgba(124,92,255,.16)" stroke="rgba(124,92,255,.5)"/>
+<text x="444" y="244" fill="#fff" font-size="30" font-weight="bold" font-family="sans-serif">302 API vérifiées</text>
+<text x="444" y="282" fill="#b9c2ef" font-size="20">test en direct · JS / Python / cURL</text>
+<rect x="880" y="228" width="150" height="52" rx="26" fill="#2ee66b"/><text x="912" y="262" fill="#04240f" font-size="21" font-weight="bold">● LIVE</text>
+</g>
+<g font-size="20">
+<rect x="412" y="342" width="662" height="82" rx="16" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+<rect x="438" y="364" width="86" height="38" rx="10" fill="#5ee7ff"/><text x="456" y="390" fill="#04222b" font-weight="bold">POST</text>
+<text x="548" y="390" fill="#eef2ff">/api/proxy · gemini-flash</text><text x="980" y="390" fill="#2ee66b">200</text>
+<rect x="412" y="444" width="662" height="82" rx="16" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+<rect x="438" y="466" width="86" height="38" rx="10" fill="#7c5cff"/><text x="462" y="492" fill="#fff" font-weight="bold">GET</text>
+<text x="548" y="492" fill="#eef2ff">/api/search · résultats structurés</text><text x="980" y="492" fill="#2ee66b">200</text>
+</g>
+<rect x="412" y="550" width="662" height="98" rx="16" fill="#05070d" stroke="rgba(94,231,255,.35)"/>
+<text x="440" y="588" fill="#8ef6ff" font-size="19">const data = await response.json();</text>
+<text x="440" y="622" fill="#7f89b8" font-size="19">// réponse en moins d'une minute</text>
+</g>
+<g fill="#8ef6ff"><circle cx="150" cy="740" r="4"/><circle cx="1050" cy="742" r="5"/><circle cx="980" cy="52" r="4"/><circle cx="70" cy="420" r="3"/></g>
+</svg>

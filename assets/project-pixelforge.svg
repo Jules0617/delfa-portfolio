@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Composition graphique PixelForge, génération d'images IA 4K">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160a38"/><stop offset=".45" stop-color="#5e1049"/><stop offset=".78" stop-color="#ff4ecd"/><stop offset="1" stop-color="#ffb84d"/></linearGradient>
+<linearGradient id="ui" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4ecd"/><stop offset="1" stop-color="#ffb84d"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7d6"/><stop offset=".55" stop-color="#ffd54f"/><stop offset="1" stop-color="#ff7043" stop-opacity="0"/></radialGradient>
+<pattern id="pix" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="none" stroke="rgba(255,255,255,.08)"/></pattern>
+</defs>
+<rect width="1200" height="800" fill="url(#sky)"/><rect width="1200" height="800" fill="url(#pix)"/>
+<g fill="#fff"><circle cx="130" cy="100" r="3"/><circle cx="300" cy="64" r="2.4"/><circle cx="520" cy="120" r="3"/><circle cx="880" cy="76" r="2.6"/><circle cx="1060" cy="150" r="3.4"/><circle cx="730" cy="180" r="2.2"/><circle cx="180" cy="240" r="2.4"/></g>
+<circle cx="600" cy="430" r="250" fill="url(#sun)"/><circle cx="600" cy="430" r="132" fill="#ffe9a8"/>
+<g fill="#1b0b38"><path d="M0 640 210 420l150 150 170-230 210 300Z"/><path d="M560 640 760 390l150 160 130-120 160 210Z" opacity=".92"/></g>
+<g fill="#0b0524"><path d="M0 800V680l260-90 220 110 260-130 240 120 220-80v190Z"/></g>
+<g stroke="rgba(255,255,255,.35)" stroke-width="2"><path d="M120 690h960M120 724h960M120 758h960"/></g>
+<!-- cadre de sélection / édition -->
+<g fill="none" stroke="#8ef6ff" stroke-width="4"><rect x="350" y="190" width="500" height="430" rx="18" stroke-dasharray="16 12"/></g>
+<g fill="#8ef6ff"><rect x="336" y="176" width="28" height="28" rx="7"/><rect x="836" y="176" width="28" height="28" rx="7"/><rect x="336" y="606" width="28" height="28" rx="7"/><rect x="836" y="606" width="28" height="28" rx="7"/></g>
+<!-- barre d'outils -->
+<g font-family="monospace">
+<rect x="150" y="92" width="900" height="72" rx="36" fill="rgba(8,4,26,.78)" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+<text x="196" y="138" fill="#fff" font-size="24" font-weight="bold" font-family="sans-serif">PixelForge</text>
+<g fill="#ffd9f4" font-size="20"><text x="430" y="137">Générer</text><text x="580" y="137">Modifier</text><text x="726" y="137">Galerie</text></g>
+<rect x="868" y="108" width="142" height="40" rx="20" fill="url(#ui)"/><text x="900" y="135" fill="#2b071e" font-weight="bold" font-size="20">4K · 3840</text>
+<rect x="170" y="668" width="860" height="76" rx="24" fill="rgba(8,4,26,.82)" stroke="rgba(255,255,255,.24)" stroke-width="2"/>
+<text x="206" y="700" fill="#aeb8e8" font-size="19">prompt</text>
+<text x="206" y="730" fill="#fff" font-size="22">« paysage cyberpunk au crépuscule, néons »</text>
+<rect x="872" y="684" width="122" height="44" rx="22" fill="url(#ui)"/><text x="898" y="713" fill="#2b071e" font-weight="bold" font-size="20">Créer ✦</text>
+</g>
+<g font-family="monospace" font-size="19">
+<rect x="86" y="300" width="190" height="54" rx="16" fill="rgba(8,4,26,.75)" stroke="rgba(255,255,255,.25)"/><text x="112" y="334" fill="#ffd9f4">Upscale 4K</text>
+<rect x="924" y="300" width="190" height="54" rx="16" fill="rgba(8,4,26,.75)" stroke="rgba(255,255,255,.25)"/><text x="952" y="334" fill="#ffd9f4">Recolorer</text>
+<rect x="86" y="430" width="190" height="54" rx="16" fill="rgba(8,4,26,.75)" stroke="rgba(255,255,255,.25)"/><text x="112" y="464" fill="#ffd9f4">Améliorer</text>
+<rect x="924" y="430" width="190" height="54" rx="16" fill="rgba(8,4,26,.75)" stroke="rgba(255,255,255,.25)"/><text x="952" y="464" fill="#ffd9f4">6 outils IA</text>
+</g>
+</svg>
