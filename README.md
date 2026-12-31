@@ -9,11 +9,6 @@ Portfolio personnel de **Delfa Frost**, développeur API & intelligence artifici
 | **Delfa API Studio** | Portail développeur REST API — 302 API vérifiées, test en direct, exemples JS/Python/cURL | https://delfa-api-studio.vercel.app/ |
 | **Delfa API** | Plateforme REST API gratuite — 98+ endpoints, IA, médias, anime, outils développeur | https://delfaapi.vercel.app/ |
 | **PixelForge** | Génération et édition d'images par IA en 4K | https://delfa-web.vercel.app/ |
-| **Nocturna** | Agent IA de développement autonome | https://nocturna-agent.vercel.app |
-| **Studio Vidéo IA 10s** | Vidéos IA continues de 10 s (81 frames, zéro boucle) | https://studio-video-ia-10s.vercel.app |
-| **PromptVideo Studio** | Vidéos IA cinématiques en 4K depuis un prompt | https://promptvideo-studio.vercel.app |
-| **FreeSearch API** | API de recherche web gratuite, sans clé | https://free-search-api-delta.vercel.app |
-| **DELFA MAX** | Assistant multi-IA avec super-juge vérificateur | https://gemini-api-teal-pi.vercel.app |
 
 ## Stack
 
