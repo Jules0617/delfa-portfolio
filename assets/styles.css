@@ -12,7 +12,7 @@
   --muted:#9fb0cf;
   --frost:#5ee7ff;
   --frost-soft:#8ef6ff;
-  --violet:#7c5cff;
+  --violet:#8f73ff;
   --pink:#ff4ecd;
   --green:#2ee66b;
   --grad:linear-gradient(115deg,var(--frost),var(--violet));
@@ -22,7 +22,7 @@
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{
@@ -72,7 +72,7 @@ img{max-width:100%;display:block}
 .js .preloader{
   display:grid;place-items:center;position:fixed;inset:0;z-index:250;
   background:var(--ink);
-  animation:preloader-failsafe .6s ease 4.2s forwards;
+  animation:preloader-failsafe .6s ease 2s forwards;
 }
 @keyframes preloader-failsafe{to{opacity:0;visibility:hidden}}
 .preloader-inner{text-align:center;position:relative;z-index:2}
@@ -99,7 +99,7 @@ img{max-width:100%;display:block}
 .brand:hover img{transform:rotate(-8deg) scale(1.06)}
 .brand-text em{font-style:normal;color:transparent;-webkit-text-stroke:1px var(--frost);margin-left:.28em}
 .nav-links{display:flex;gap:clamp(18px,3vw,40px)}
-.nav-links a{font-weight:600;font-size:.95rem;color:var(--muted);position:relative;padding:6px 0;transition:color .3s}
+.nav-links a{font-weight:600;font-size:.95rem;color:var(--muted);position:relative;padding:12px 4px;transition:color .3s}
 .nav-links a sup{font:600 .62rem var(--font-mono);color:var(--frost);margin-right:5px}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
 .nav-links a:hover{color:#fff}
@@ -424,3 +424,7 @@ body.menu-open .mobile-menu nav a:nth-child(5){transition-delay:.4s}
   .js .will-reveal{opacity:1!important;transform:none!important}
   .marquee-track{animation:none}
 }
+
+/* statut live des produits */
+.project-badge[data-status="online"]{color:var(--green)}
+.project-badge[data-status="unknown"]{color:var(--muted)}

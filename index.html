@@ -7,24 +7,36 @@
 <meta name="description" content="Portfolio de Delfa Frost, développeur de plateformes API REST et d'outils IA : Delfa API Studio (302 API vérifiées), Delfa API (98+ endpoints) et PixelForge (images IA 4K).">
 <meta name="author" content="Delfa Frost">
 <meta name="theme-color" content="#05070d">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://delfa-portfolio.vercel.app/">
 <meta property="og:title" content="Delfa Frost — Développeur API &amp; IA">
 <meta property="og:description" content="Je construis des plateformes API et des outils IA utilisés par des développeurs : 302 API vérifiées, 98+ endpoints, génération d'images 4K.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://delfa-portfolio.vercel.app/">
-<meta property="og:image" content="https://delfa-portfolio.vercel.app/assets/project-studio.svg">
+<meta property="og:site_name" content="Delfa Frost">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://delfa-portfolio.vercel.app/assets/og.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Delfa Frost — Développeur API et Intelligence Artificielle : 302 API vérifiées, 98+ endpoints, images IA 4K">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Delfa Frost — Développeur API &amp; IA">
 <meta name="twitter:description" content="Plateformes API REST et outils IA : Delfa API Studio, Delfa API, PixelForge.">
+<meta name="twitter:image" content="https://delfa-portfolio.vercel.app/assets/og.svg">
+<meta name="twitter:image:alt" content="Delfa Frost — Développeur API et Intelligence Artificielle">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://unpkg.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Delfa Frost","jobTitle":"Développeur API & Intelligence Artificielle","url":"https://delfa-portfolio.vercel.app/","sameAs":["https://github.com/Jules0617"],"knowsAbout":["REST API","Intelligence artificielle","JavaScript","TypeScript","Python","Node.js","Serverless","Vercel"]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://delfa-portfolio.vercel.app/#delfa", "name": "Delfa Frost", "jobTitle": "Développeur API & Intelligence Artificielle", "url": "https://delfa-portfolio.vercel.app/", "image": "https://delfa-portfolio.vercel.app/assets/logo.svg", "sameAs": ["https://github.com/Jules0617"], "knowsAbout": ["REST API", "Intelligence artificielle", "JavaScript", "TypeScript", "Python", "Node.js", "Serverless", "Vercel"]}, {"@type": "WebSite", "@id": "https://delfa-portfolio.vercel.app/#site", "url": "https://delfa-portfolio.vercel.app/", "name": "Delfa Frost — Portfolio", "inLanguage": "fr", "author": {"@id": "https://delfa-portfolio.vercel.app/#delfa"}}, {"@type": "ItemList", "name": "Projets de Delfa Frost", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Delfa API Studio", "url": "https://delfa-api-studio.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Delfa API", "url": "https://delfaapi.vercel.app/"}, {"@type": "ListItem", "position": 3, "name": "PixelForge", "url": "https://delfa-web.vercel.app/"}]}]}
 </script>
 </head>
 <body>
@@ -93,7 +105,7 @@
         <p class="hero-desc reveal-hero">Je construis des plateformes API REST et des outils IA prêts à l'emploi pour les développeurs : des centaines d'endpoints vérifiés, des portails de test en direct et de la génération d'images 4K.</p>
         <div class="hero-cta reveal-hero">
           <a class="btn btn-primary magnetic" href="#projets">Explorer les projets <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost magnetic" href="https://github.com/Jules0617" target="_blank" rel="noopener">Mon GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/Jules0617" target="_blank" rel="noopener">Voir mon code GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -127,7 +139,7 @@
       <a class="project-visual tilt" href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener" aria-label="Visiter Delfa API Studio (nouvel onglet)">
         <img src="assets/project-studio.svg" alt="Interface du portail développeur Delfa API Studio : catégories, endpoints testés en direct et exemples de code" width="1200" height="800" loading="lazy">
         <span class="project-visual-shine" aria-hidden="true"></span>
-        <span class="project-badge">● Live</span>
+        <span class="project-badge" data-status-url="https://delfa-api-studio.vercel.app/" role="status">● Vérification…</span>
       </a>
       <div class="project-body">
         <p class="project-num">/ 01</p>
@@ -146,7 +158,7 @@
       <a class="project-visual tilt" href="https://delfaapi.vercel.app/" target="_blank" rel="noopener" aria-label="Visiter Delfa API (nouvel onglet)">
         <img src="assets/project-api.svg" alt="Visualisation réseau de Delfa API : un cœur API connecté aux catégories IA, médias, anime et outils" width="1200" height="800" loading="lazy">
         <span class="project-visual-shine" aria-hidden="true"></span>
-        <span class="project-badge">● Live</span>
+        <span class="project-badge" data-status-url="https://delfaapi.vercel.app/" role="status">● Vérification…</span>
       </a>
       <div class="project-body">
         <p class="project-num">/ 02</p>
@@ -165,7 +177,7 @@
       <a class="project-visual tilt" href="https://delfa-web.vercel.app/" target="_blank" rel="noopener" aria-label="Visiter PixelForge (nouvel onglet)">
         <img src="assets/project-pixelforge.svg" alt="Composition PixelForge : paysage généré par IA au crépuscule, cadre d'édition et barre d'outils 4K" width="1200" height="800" loading="lazy">
         <span class="project-visual-shine" aria-hidden="true"></span>
-        <span class="project-badge">● Live</span>
+        <span class="project-badge" data-status-url="https://delfa-web.vercel.app/" role="status">● Vérification…</span>
       </a>
       <div class="project-body">
         <p class="project-num">/ 03</p>

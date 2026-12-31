@@ -146,13 +146,15 @@
     }
   }
 
-  if (reduced || !preloader) {
+  var seenPreloader = false;
+  try { seenPreloader = sessionStorage.getItem('delfa-preloader') === '1'; sessionStorage.setItem('delfa-preloader', '1'); } catch (e) {}
+  if (reduced || !preloader || seenPreloader) {
     if (preloader) preloader.style.display = 'none';
     playHero();
   } else {
     var countEl = document.getElementById('preloaderCount');
     var barEl = document.getElementById('preloaderBar');
-    var start = null, dur = 1150;
+    var start = null, dur = 650;
     var tick = function (ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
@@ -163,7 +165,7 @@
       else setTimeout(hidePreloader, 140);
     };
     requestAnimationFrame(tick);
-    setTimeout(hidePreloader, 3200); /* failsafe absolu */
+    setTimeout(hidePreloader, 1800); /* failsafe absolu */
   }
 
   /* ---------- révélations au scroll ---------- */
@@ -331,6 +333,7 @@
   /* ---------- fond WebGL : aurore glacée réactive à la souris ---------- */
   (function initWebGL() {
     var canvas = document.getElementById('webgl');
+    if (navigator.connection && navigator.connection.saveData) return; /* économie de données : pas de WebGL */
     if (!canvas || reduced || window.innerWidth < 760) {
       if (canvas) canvas.style.display = 'none';
       return;
@@ -396,7 +399,7 @@
     var running = true;
 
     function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5);
       var w = canvas.clientWidth, h = canvas.clientHeight;
       canvas.width = Math.max(2, Math.floor(w * dpr));
       canvas.height = Math.max(2, Math.floor(h * dpr));
@@ -432,4 +435,15 @@
     }
     requestAnimationFrame(frame);
   })();
+
+  /* ---------- statut live des produits (ping léger, non bloquant) ---------- */
+  document.querySelectorAll('[data-status-url]').forEach(function (badge) {
+    var url = badge.getAttribute('data-status-url');
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : null;
+    fetch(url, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function () { badge.dataset.status = 'online'; badge.textContent = '● En ligne'; })
+      .catch(function () { badge.dataset.status = 'unknown'; badge.textContent = '● Live'; })
+      .then(function () { if (timer) clearTimeout(timer); });
+  });
 })();

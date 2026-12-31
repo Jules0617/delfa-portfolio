@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070d"/><stop offset=".55" stop-color="#0a0f1e"/><stop offset="1" stop-color="#141038"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5ee7ff"/><stop offset="1" stop-color="#8f73ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".82" cy=".18" r=".55">
+      <stop offset="0" stop-color="#5ee7ff" stop-opacity=".28"/><stop offset="1" stop-color="#5ee7ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g stroke="#b4dcff" stroke-opacity=".09">
+    <path d="M0 157H1200M0 315H1200M0 472H1200M300 0V630M600 0V630M900 0V630"/>
+  </g>
+  <text x="80" y="118" font-family="monospace" font-size="25" letter-spacing="6" fill="#5ee7ff">PORTFOLIO — API · IA · PRODUITS WEB</text>
+  <text x="76" y="268" font-family="Arial, sans-serif" font-weight="900" font-size="138" fill="#eef4ff">DELFA</text>
+  <text x="76" y="398" font-family="Arial, sans-serif" font-weight="900" font-size="138" fill="none" stroke="url(#grad)" stroke-width="2.5">FROST</text>
+  <text x="80" y="472" font-family="Arial, sans-serif" font-size="34" fill="#9fb0cf">Développeur API &amp; Intelligence Artificielle</text>
+  <rect x="80" y="512" width="1040" height="1.5" fill="#b4dcff" fill-opacity=".25"/>
+  <text x="80" y="568" font-family="monospace" font-size="27" fill="#eef4ff">302 API vérifiées   ·   98+ endpoints   ·   Images IA 4K</text>
+</svg>

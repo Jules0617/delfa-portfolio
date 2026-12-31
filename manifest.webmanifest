@@ -1,0 +1,19 @@
+{
+  "name": "Delfa Frost — Développeur API & IA",
+  "short_name": "Delfa Frost",
+  "lang": "fr",
+  "description": "Portfolio de Delfa Frost : plateformes API REST et outils IA (302 API vérifiées, 98+ endpoints, images IA 4K).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

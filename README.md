@@ -47,3 +47,12 @@ npx serve .
 python3 -m http.server 8000
 ```
 
+
+## Qualité technique
+
+- SEO : canonical, Open Graph/Twitter avec image de partage dédiée (`assets/og.svg`, 1200×630), JSON-LD (Person, WebSite, ItemList), `sitemap.xml`, `robots.txt`
+- PWA : `manifest.webmanifest`, icône SVG, thème sombre
+- Sécurité : en-têtes dans `vercel.json` (CSP, X-Frame-Options, Permissions-Policy, COOP, nosniff, Referrer-Policy) et cache des assets
+- Performance : préloader court et uniquement à la première visite de session, WebGL économe sur mobile et désactivé en économie de données, images SVG lazy avec dimensions
+- Accessibilité : contrastes AA, focus visibles, cibles tactiles élargies, `prefers-reduced-motion`, statut live des produits vérifié sans bloquer l'affichage
+- Page 404 personnalisée aux couleurs Frost Signal
