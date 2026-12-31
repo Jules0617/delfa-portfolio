@@ -217,6 +217,54 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
+
+  /* ---------- expertise : explorateur de stack (onglets accessibles) ---------- */
+  (function initStackTabs() {
+    var tablist = document.querySelector('.stack-tabs');
+    if (!tablist) return;
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) {
+      return document.getElementById(tab.getAttribute('aria-controls'));
+    });
+    if (!tabs.length || panels.indexOf(null) !== -1) return;
+
+    function activate(index, focus) {
+      tabs.forEach(function (tab, i) {
+        var active = i === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].classList.toggle('is-active', active);
+        if (active) panels[i].removeAttribute('hidden');
+        else panels[i].setAttribute('hidden', '');
+      });
+      if (focus) tabs[index].focus();
+      var panel = panels[index];
+      if (hasGsap && !reduced) {
+        window.gsap.fromTo(panel.children,
+          { opacity: 0, y: 22 },
+          { opacity: 1, y: 0, duration: .55, stagger: .07, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform' });
+      }
+      if (hasST) window.ScrollTrigger.refresh();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(i, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next !== null) { e.preventDefault(); activate(next, true); }
+      });
+    });
+
+    /* état initial : premier panneau actif, les autres masqués proprement */
+    var initial = tabs.findIndex(function (t) { return t.classList.contains('is-active'); });
+    activate(initial === -1 ? 0 : initial, false);
+  })();
+
   /* ---------- curseur personnalisé + boutons magnétiques ---------- */
   if (finePointer && !reduced) {
     document.body.classList.add('has-cursor');
@@ -232,7 +280,7 @@
       ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
       requestAnimationFrame(cursorLoop);
     })();
-    document.querySelectorAll('a, button, .chips li, .tags li').forEach(function (el) {
+    document.querySelectorAll('a, button, .stack-skills li, .tags li').forEach(function (el) {
       el.addEventListener('mouseenter', function () { ring.classList.add('is-link'); });
       el.addEventListener('mouseleave', function () { ring.classList.remove('is-link'); });
     });

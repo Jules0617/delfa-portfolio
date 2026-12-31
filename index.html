@@ -54,7 +54,6 @@
   <nav class="nav-links" aria-label="Navigation principale">
     <a href="#projets"><sup>01</sup>Projets</a>
     <a href="#expertise"><sup>02</sup>Expertise</a>
-    <a href="#apropos"><sup>03</sup>À propos</a>
   </nav>
   <div class="nav-actions">
     <a class="btn btn-outline magnetic" href="https://github.com/Jules0617" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -68,7 +67,6 @@
   <nav aria-label="Menu mobile">
     <a href="#projets"><sup>01</sup>Projets</a>
     <a href="#expertise"><sup>02</sup>Expertise</a>
-    <a href="#apropos"><sup>03</sup>À propos</a>
     <a class="mobile-menu-github" href="https://github.com/Jules0617" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
   <p class="mobile-menu-foot">Delfa Frost — API &amp; IA</p>
@@ -183,59 +181,94 @@
     </article>
   </section>
 
-  <!-- ============ EXPERTISE ============ -->
+  <!-- ============ EXPERTISE : EXPLORATEUR DE STACK ============ -->
   <section class="section expertise" id="expertise">
     <div class="section-head">
       <p class="section-index"><span>02</span> — Expertise</p>
-      <h2 class="section-title" data-reveal>Ce que je sais <em>construire</em></h2>
-      <p class="section-lead" data-reveal>Des produits complets, de l'API au déploiement, pensés pour être rapides, fiables et agréables à utiliser.</p>
+      <h2 class="section-title" data-reveal>Explorer ma <em>stack</em></h2>
+      <p class="section-lead" data-reveal>Quatre domaines, une même exigence : des produits complets, de l'API au déploiement. Choisis un domaine pour voir ce que je sais construire — et la preuve, en production.</p>
     </div>
-    <div class="expertise-list">
-      <div class="expertise-row" data-reveal>
-        <span class="expertise-num">01</span>
-        <h3>Plateformes API REST</h3>
-        <p>Conception de passerelles API, validation automatique des endpoints, documentation interactive et exemples de code multi-langages.</p>
-        <span class="expertise-arrow" aria-hidden="true">↗</span>
-      </div>
-      <div class="expertise-row" data-reveal>
-        <span class="expertise-num">02</span>
-        <h3>Intégration IA</h3>
-        <p>Connexion de modèles IA modernes (texte, image, vidéo) dans des produits web simples à utiliser, sans exposer de clé côté navigateur.</p>
-        <span class="expertise-arrow" aria-hidden="true">↗</span>
-      </div>
-      <div class="expertise-row" data-reveal>
-        <span class="expertise-num">03</span>
-        <h3>Web rapide &amp; mobile</h3>
-        <p>Interfaces fluides et tactiles, optimisées pour tous les écrans, avec des temps de réponse courts.</p>
-        <span class="expertise-arrow" aria-hidden="true">↗</span>
-      </div>
-      <div class="expertise-row" data-reveal>
-        <span class="expertise-num">04</span>
-        <h3>Déploiement cloud</h3>
-        <p>Mise en production sur Vercel avec fonctions serverless, déploiement continu depuis GitHub et disponibilité 24/7.</p>
-        <span class="expertise-arrow" aria-hidden="true">↗</span>
-      </div>
-    </div>
-    <ul class="chips" data-reveal aria-label="Technologies">
-      <li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Node.js</li><li>REST API</li>
-      <li>Serverless</li><li>Vercel</li><li>GitHub</li><li>IA générative</li>
-    </ul>
-  </section>
 
-  <!-- ============ À PROPOS ============ -->
-  <section class="section about" id="apropos">
-    <div class="section-head">
-      <p class="section-index"><span>03</span> — À propos</p>
-      <h2 class="section-title" data-reveal>Derrière <em>les API</em></h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-big" data-reveal>
-        <p>Bonjour, moi c'est <strong>Delfa</strong>. Développeur passionné par les <em>API</em> et l'<em>intelligence artificielle</em>, je crée des outils qui permettent à d'autres développeurs de construire plus vite.</p>
+    <div class="stack-explorer" data-reveal>
+      <div class="stack-tabs" role="tablist" aria-label="Domaines d'expertise">
+        <button class="stack-tab is-active" type="button" role="tab" id="tab-api" aria-controls="panel-api" aria-selected="true">
+          <span class="stack-tab-num">01</span>
+          <span class="stack-tab-label">API &amp; Backend</span>
+          <span class="stack-tab-meta">Passerelles REST</span>
+        </button>
+        <button class="stack-tab" type="button" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="false" tabindex="-1">
+          <span class="stack-tab-num">02</span>
+          <span class="stack-tab-label">IA générative</span>
+          <span class="stack-tab-meta">Texte &amp; image</span>
+        </button>
+        <button class="stack-tab" type="button" role="tab" id="tab-front" aria-controls="panel-front" aria-selected="false" tabindex="-1">
+          <span class="stack-tab-num">03</span>
+          <span class="stack-tab-label">Frontend &amp; expérience</span>
+          <span class="stack-tab-meta">Interfaces mobiles</span>
+        </button>
+        <button class="stack-tab" type="button" role="tab" id="tab-deploy" aria-controls="panel-deploy" aria-selected="false" tabindex="-1">
+          <span class="stack-tab-num">04</span>
+          <span class="stack-tab-label">Déploiement &amp; outils</span>
+          <span class="stack-tab-meta">Cloud &amp; continu</span>
+        </button>
       </div>
-      <div class="about-text" data-reveal>
-        <p>Mes plateformes <strong>Delfa API Studio</strong> et <strong>Delfa API</strong> rassemblent des endpoints vérifiés en continu, tandis que <strong>PixelForge</strong> met la génération d'images IA 4K à portée de tous.</p>
-        <p>Mon objectif : des produits <strong>gratuits, rapides et fiables</strong>, déployés en production et améliorés en permanence — une seule passerelle, des centaines de services prêts à intégrer.</p>
-        <img class="about-logo" src="assets/logo.svg" alt="Logo Delfa Frost" width="72" height="72" loading="lazy">
+
+      <div class="stack-panels">
+        <article class="stack-panel is-active" role="tabpanel" id="panel-api" aria-labelledby="tab-api" tabindex="0">
+          <p class="stack-panel-kicker">Domaine 01 / 04</p>
+          <h3>API &amp; Backend</h3>
+          <p class="stack-panel-desc">Je conçois des passerelles REST que d'autres développeurs peuvent intégrer sans friction : endpoints validés automatiquement en direct, documentation interactive, testeur intégré et exemples de code JavaScript, Python et cURL prêts à copier.</p>
+          <ul class="stack-skills" aria-label="Compétences API et backend">
+            <li>REST API</li><li>Node.js</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Serverless</li>
+          </ul>
+          <div class="stack-proof">
+            <span class="stack-proof-label">Preuve en production</span>
+            <p><strong>Delfa API Studio</strong> — 302 API vérifiées, 10 catégories, test en direct de chaque endpoint.</p>
+            <a class="stack-proof-link magnetic" href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener">Voir le portail <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="stack-panel" role="tabpanel" id="panel-ia" aria-labelledby="tab-ia" tabindex="0">
+          <p class="stack-panel-kicker">Domaine 02 / 04</p>
+          <h3>IA générative</h3>
+          <p class="stack-panel-desc">J'intègre des modèles IA modernes — Gemini, Mistral, Groq, Kimi — dans des produits web simples à utiliser, du texte à l'image, sans exposer de clé côté navigateur. Génération, édition et amélioration d'images jusqu'en 4K.</p>
+          <ul class="stack-skills" aria-label="Compétences IA générative">
+            <li>IA générative</li><li>Gemini</li><li>Mistral</li><li>Groq</li><li>Kimi</li><li>Image IA 4K</li>
+          </ul>
+          <div class="stack-proof">
+            <span class="stack-proof-label">Preuve en production</span>
+            <p><strong>PixelForge</strong> — génération et édition d'images IA en 3840×2160, 6 outils d'édition.</p>
+            <a class="stack-proof-link magnetic" href="https://delfa-web.vercel.app/" target="_blank" rel="noopener">Créer une image <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="stack-panel" role="tabpanel" id="panel-front" aria-labelledby="tab-front" tabindex="0">
+          <p class="stack-panel-kicker">Domaine 03 / 04</p>
+          <h3>Frontend &amp; expérience</h3>
+          <p class="stack-panel-desc">Je construis des interfaces rapides et tactiles, pensées d'abord pour le mobile : portails développeur, testeurs d'endpoints avec résultats en temps réel et expériences animées qui restent fluides sur tous les écrans.</p>
+          <ul class="stack-skills" aria-label="Compétences frontend">
+            <li>JavaScript</li><li>TypeScript</li><li>Mobile-first</li><li>Test en direct</li><li>Motion design</li><li>Responsive</li>
+          </ul>
+          <div class="stack-proof">
+            <span class="stack-proof-label">Preuve en production</span>
+            <p><strong>Delfa API</strong> — 98+ endpoints, 9 catégories, testeur intégré et interface mobile-first.</p>
+            <a class="stack-proof-link magnetic" href="https://delfaapi.vercel.app/" target="_blank" rel="noopener">Tester la plateforme <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="stack-panel" role="tabpanel" id="panel-deploy" aria-labelledby="tab-deploy" tabindex="0">
+          <p class="stack-panel-kicker">Domaine 04 / 04</p>
+          <h3>Déploiement &amp; outils</h3>
+          <p class="stack-panel-desc">Je mets mes produits en production et je les y maintiens : fonctions serverless sur Vercel, déploiement continu depuis GitHub, validation des services en ligne et passerelles disponibles 24/7.</p>
+          <ul class="stack-skills" aria-label="Compétences déploiement et outils">
+            <li>Vercel</li><li>GitHub</li><li>Serverless</li><li>Node.js</li><li>Déploiement continu</li>
+          </ul>
+          <div class="stack-proof">
+            <span class="stack-proof-label">Preuve en production</span>
+            <p><strong>Trois produits en ligne</strong> — Delfa API Studio, Delfa API et PixelForge, déployés sur Vercel.</p>
+            <a class="stack-proof-link magnetic" href="https://delfa-api-studio.vercel.app/" target="_blank" rel="noopener">Voir un produit live <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>

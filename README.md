@@ -21,6 +21,7 @@ Refonte intégrale : identité « Frost Signal », motion design avancé, fond W
 - Smooth scroll **Lenis**, révélations et parallax **GSAP ScrollTrigger**
 - Curseur personnalisé, boutons magnétiques, cartes projets en tilt 3D avec reflet
 - Marquee infini, compteurs animés, menu mobile plein écran animé
+- Expertise en « explorateur de stack » interactif : 4 domaines en onglets accessibles (clavier inclus), chacun avec compétences et preuve liée à un projet en production
 - Respect de `prefers-reduced-motion`, contenu visible sans JS (amélioration progressive)
 
 ## Architecture
