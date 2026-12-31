@@ -41,9 +41,14 @@
   }
 
   function scrollToTarget(target) {
+    if (target === '#top') {
+      if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+      else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      return;
+    }
     var el = document.querySelector(target);
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: target === '#top' ? 0 : -70, duration: 1.4 });
+    if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.4 });
     else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   }
 
